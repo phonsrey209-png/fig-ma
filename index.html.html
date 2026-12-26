@@ -1,0 +1,3298 @@
+<!DOCTYPE html>
+<html lang="km" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Modern Blue School - Complete 20-Module SMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Khmer"', 'Inter', 'sans-serif'],
+            display: ['Inter', '"Noto Sans Khmer"', 'sans-serif'],
+          },
+          colors: {
+            ds: {
+              dark: '#06141B',
+              secondary: '#11212D',
+              surface: '#253745',
+              border: '#4A5C6A',
+              neutral: '#9BA8AB',
+              light: '#CCD0CF',
+              primary: '#168BEE',
+              success: '#22C55E',
+              warning: '#F59E0B',
+              error: '#EF4444',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- PDF.js (Canvas PDF Reader that works inside sandboxed iframes) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <style>
+    :root {
+      --ds-bg-primary: #06141B;
+      --ds-bg-secondary: #11212D;
+      --ds-surface: #253745;
+      --ds-border: #4A5C6A;
+      --ds-neutral: #9BA8AB;
+      --ds-light: #CCD0CF;
+      --ds-primary: #168BEE;
+      --ds-success: #22C55E;
+      --ds-warning: #F59E0B;
+      --ds-error: #EF4444;
+      --video-overlay-opacity: 0.76;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans Khmer', 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .dark body { background-color: var(--ds-bg-primary); color: var(--ds-light); }
+    html:not(.dark) body { background-color: #EEF2F5; color: #06141B; }
+
+    /* Full-Screen Video Background */
+    #video-bg-wrapper {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(22, 139, 238, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(74, 92, 106, 0.22) 0%, transparent 48%),
+        var(--ds-bg-primary);
+    }
+
+    #bgVideo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.9;
+      transition: opacity 0.4s ease;
+    }
+
+    #video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        145deg,
+        rgba(6, 20, 27, var(--video-overlay-opacity)) 0%,
+        rgba(17, 33, 45, calc(var(--video-overlay-opacity) * 0.95)) 55%,
+        rgba(6, 20, 27, var(--video-overlay-opacity)) 100%
+      );
+    }
+
+    html:not(.dark) #video-overlay {
+      background: linear-gradient(
+        145deg,
+        rgba(238, 242, 245, calc(var(--video-overlay-opacity) + 0.14)) 0%,
+        rgba(204, 208, 207, calc(var(--video-overlay-opacity) * 0.98)) 100%
+      );
+    }
+
+    /* Glassmorphism Cards */
+    .ds-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 18px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease, border-color 260ms ease;
+    }
+    .ds-card:hover {
+      border-color: rgba(22, 139, 238, 0.4);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 18px rgba(22, 139, 238, 0.12);
+    }
+    .dark .ds-card {
+      background: rgba(17, 33, 45, 0.80);
+      border: 1px solid #253745;
+    }
+    html:not(.dark) .ds-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(74, 92, 106, 0.25);
+      box-shadow: 0 8px 24px rgba(6, 20, 27, 0.08);
+    }
+
+    /* Buttons */
+    .ds-btn {
+      min-height: 44px;
+      border-radius: 12px;
+      padding: 0 16px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 140ms ease, filter 180ms ease, background-color 180ms ease;
+    }
+    .ds-btn:active { transform: scale(0.97); }
+    .ds-btn-primary { background: #168BEE; color: #fff; box-shadow: 0 4px 12px rgba(22, 139, 238, 0.32); }
+    .ds-btn-primary:hover { background: #137bd6; }
+    .ds-btn-secondary { background: #253745; color: #CCD0CF; border: 1px solid #4A5C6A; }
+    html:not(.dark) .ds-btn-secondary { background: #E2E8F0; color: #06141B; border-color: #CBD5E1; }
+    .ds-btn-outline { background: transparent; color: #168BEE; border: 1.5px solid #168BEE; }
+    .ds-btn-outline:hover { background: rgba(22, 139, 238, 0.12); }
+    .ds-btn-danger { background: rgba(239, 68, 68, 0.15); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .ds-btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
+    .ds-btn-icon { width: 42px; height: 42px; min-height: 42px; padding: 0; border-radius: 11px; }
+
+    /* Inputs */
+    .ds-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 11px;
+      padding: 0 14px;
+      font-size: 14px;
+      background: rgba(6, 20, 27, 0.55);
+      border: 1px solid #253745;
+      color: #CCD0CF;
+    }
+    html:not(.dark) .ds-input {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #CBD5E1;
+      color: #06141B;
+    }
+    .ds-input:focus { outline: none; border-color: #168BEE; box-shadow: 0 0 0 3px rgba(22, 139, 238, 0.2); }
+
+    /* Fix Light Mode contrast so text is never white-on-white */
+    html:not(.dark) .text-white {
+      color: #06141B !important;
+    }
+    html:not(.dark) .ds-btn-primary,
+    html:not(.dark) .ds-btn-primary .text-white,
+    html:not(.dark) .sb-nav-item.is-active,
+    html:not(.dark) .sb-nav-item.is-active .text-white {
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) .bg-ds-dark\/35,
+    html:not(.dark) .bg-ds-dark\/40,
+    html:not(.dark) .bg-ds-dark\/45,
+    html:not(.dark) .bg-ds-dark\/50,
+    html:not(.dark) .bg-ds-dark\/60 {
+      background-color: rgba(226, 232, 240, 0.72) !important;
+      color: #06141B;
+    }
+    html:not(.dark) .text-ds-neutral {
+      color: #475569 !important;
+    }
+    html:not(.dark) .border-ds-surface,
+    html:not(.dark) .border-ds-surface\/60,
+    html:not(.dark) .border-ds-surface\/70 {
+      border-color: rgba(71, 85, 105, 0.25) !important;
+    }
+    html:not(.dark) .tt-subject-card {
+      color: #06141B;
+    }
+
+    /* Cursor Spotlight */
+    #cursor-spotlight {
+      position: fixed;
+      top: 0; left: 0;
+      width: 380px; height: 380px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 4;
+      transform: translate3d(-999px, -999px, 0) translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 300ms ease;
+      mix-blend-mode: screen;
+      background: radial-gradient(circle, rgba(22, 139, 238, 0.22) 0%, transparent 70%);
+    }
+    html:not(.dark) #cursor-spotlight {
+      mix-blend-mode: multiply;
+      background: radial-gradient(circle, rgba(22, 139, 238, 0.12) 0%, transparent 65%);
+    }
+
+    /* Sidebar Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: #253745; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #168BEE; }
+
+    /* Page Animation */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-animate { animation: fadeSlide 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Global Subtle Motion for Cards & Table Rows Across ALL Pages */
+    @keyframes softRise {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .page-animate .ds-card {
+      animation: softRise 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .page-animate .ds-card:nth-child(2) { animation-delay: 50ms; }
+    .page-animate .ds-card:nth-child(3) { animation-delay: 100ms; }
+    .page-animate .ds-card:nth-child(4) { animation-delay: 150ms; }
+    .page-animate .ds-card:hover {
+      transform: translateY(-2px);
+    }
+    .page-animate tbody tr {
+      transition: background-color 200ms ease, transform 200ms ease;
+    }
+    .page-animate tbody tr:hover {
+      transform: translateX(2px);
+    }
+    .ds-btn {
+      will-change: transform;
+    }
+    .ds-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .ds-btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.97);
+    }
+    .tt-scroll-container::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .tt-scroll-container::-webkit-scrollbar-track {
+      background: rgba(6, 20, 27, 0.35);
+      border-radius: 9999px;
+    }
+    .tt-scroll-container::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #168BEE, #38BDF8);
+      border-radius: 9999px;
+      box-shadow: 0 0 10px rgba(22, 139, 238, 0.65);
+    }
+    .tt-progress-track {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(74, 92, 106, 0.25);
+      z-index: 30;
+      overflow: hidden;
+      border-radius: 9999px;
+    }
+    .tt-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #168BEE, #38BDF8, #22C55E);
+      box-shadow: 0 0 10px rgba(22, 139, 238, 0.8);
+      transition: width 120ms ease-out;
+    }
+    .tt-sticky-time {
+      position: sticky;
+      left: 0;
+      z-index: 15;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .dark .tt-sticky-time {
+      background: rgba(11, 24, 34, 0.9);
+      border-right: 1px solid rgba(74, 92, 106, 0.45);
+    }
+    html:not(.dark) .tt-sticky-time {
+      background: rgba(255, 255, 255, 0.92);
+      border-right: 1px solid rgba(74, 92, 106, 0.2);
+    }
+    .tt-day-header {
+      position: sticky;
+      top: 3px;
+      z-index: 18;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .tt-corner {
+      position: sticky;
+      top: 3px;
+      left: 0;
+      z-index: 25;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .tt-subject-card {
+      position: relative;
+      border-radius: 14px;
+      padding: 12px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+    .tt-subject-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35), 0 0 18px var(--tt-glow, rgba(22, 139, 238, 0.35));
+    }
+    .tt-reveal {
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tt-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .tt-today-col {
+      box-shadow: inset 0 0 0 1.5px rgba(22, 139, 238, 0.75), 0 0 20px rgba(22, 139, 238, 0.16);
+      background: rgba(22, 139, 238, 0.08);
+    }
+
+    /* Subtle Wiggle Animation on Hover for Class Cards */
+    @keyframes clsWiggle {
+      0%, 100% { transform: translateY(-5px) scale(1.02) rotate(0deg); }
+      25% { transform: translateY(-5px) scale(1.02) rotate(-1.6deg); }
+      50% { transform: translateY(-6px) scale(1.025) rotate(1.6deg); }
+      75% { transform: translateY(-5px) scale(1.02) rotate(-0.9deg); }
+    }
+    .cls-card-wiggle:hover {
+      animation: clsWiggle 420ms ease-in-out;
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35), 0 0 20px var(--tt-glow, rgba(22, 139, 238, 0.4));
+    }
+
+    /* ================= STUDENT LIST 3D SCROLL STYLES ================= */
+    .stu-scroll-container {
+      overflow-y: auto;
+      max-height: 64vh;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(22, 139, 238, 0.75) rgba(17, 33, 45, 0.35);
+      -webkit-overflow-scrolling: touch;
+    }
+    .stu-scroll-container::-webkit-scrollbar { width: 7px; }
+    .stu-scroll-container::-webkit-scrollbar-track { background: rgba(6, 20, 27, 0.35); border-radius: 9999px; }
+    .stu-scroll-container::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #168BEE, #38BDF8);
+      border-radius: 9999px;
+      box-shadow: 0 0 10px rgba(22, 139, 238, 0.65);
+    }
+    .stu-name-card {
+      position: relative;
+      border-radius: 16px;
+      padding: 14px 16px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(74, 92, 106, 0.4);
+      background: linear-gradient(135deg, rgba(22, 139, 238, 0.10), rgba(17, 33, 45, 0.82));
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+      cursor: pointer;
+    }
+    html:not(.dark) .stu-name-card {
+      background: linear-gradient(135deg, rgba(22, 139, 238, 0.06), rgba(255, 255, 255, 0.92));
+      border-color: rgba(74, 92, 106, 0.2);
+    }
+    .stu-name-card:hover {
+      transform: translateY(-4px) scale(1.015);
+      border-color: rgba(22, 139, 238, 0.75);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3), 0 0 18px rgba(22, 139, 238, 0.28);
+    }
+    .stu-reveal {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+      transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stu-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Print */
+    @media print {
+      #video-bg-wrapper, #cursor-spotlight, aside, header, #mobile-bottom-nav, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .ds-card { box-shadow: none !important; border: 1px solid #ccc !important; background: #fff !important; }
+    }
+
+    /* ================= ADMIN PAGE SUBTLE MOTION (~5%) ================= */
+    .admin-card {
+      position: relative;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease, border-color 260ms ease;
+    }
+    .admin-card:hover {
+      border-color: rgba(22, 139, 238, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38), 0 0 22px rgba(22, 139, 238, 0.12);
+    }
+    .admin-role-item {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+    .admin-role-item:hover {
+      transform: translateY(-2px) scale(1.01);
+      border-color: rgba(22, 139, 238, 0.55);
+      background: rgba(22, 139, 238, 0.10);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+    @keyframes adminFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .admin-stagger {
+      opacity: 0;
+      animation: adminFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* ================= ATTRACTIVE 3D SIDEBAR STYLES ================= */
+    .sb-brand-card {
+      background: linear-gradient(135deg, rgba(22, 139, 238, 0.16), rgba(17, 33, 45, 0.65));
+      border: 1px solid rgba(22, 139, 238, 0.28);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .sb-group-card {
+      border-radius: 14px;
+      border: 1px solid rgba(74, 92, 106, 0.28);
+      background: rgba(6, 20, 27, 0.28);
+      padding: 6px;
+      transition: border-color 220ms ease, background-color 220ms ease;
+    }
+    html:not(.dark) .sb-group-card {
+      background: rgba(241, 245, 249, 0.7);
+      border-color: rgba(74, 92, 106, 0.18);
+    }
+    .sb-group-card:hover {
+      border-color: rgba(22, 139, 238, 0.38);
+    }
+    .sb-group-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 10px;
+      transition: background-color 180ms ease;
+    }
+    .sb-group-btn:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .sb-nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+      position: relative;
+    }
+    .sb-nav-item:not(.is-active):hover {
+      transform: translateX(4px);
+      background: rgba(37, 55, 69, 0.65);
+      color: #ffffff;
+    }
+    html:not(.dark) .sb-nav-item:not(.is-active):hover {
+      background: rgba(22, 139, 238, 0.1);
+      color: #06141B;
+    }
+    .sb-nav-item.is-active {
+      background: linear-gradient(135deg, #168BEE, #0EA5E9);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(22, 139, 238, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .sb-icon-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    /* ================= SPLIT-SCREEN LOGIN WITH SCROLL GALLERY ================= */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      background:
+        radial-gradient(circle at 18% 25%, rgba(22, 139, 238, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(168, 85, 247, 0.25) 0%, transparent 48%),
+        radial-gradient(circle at 50% 10%, rgba(56, 189, 248, 0.18) 0%, transparent 40%),
+        #06141B;
+      color: #F8FAFC;
+      transition: opacity 420ms ease, visibility 420ms ease;
+      overflow: hidden;
+    }
+    @keyframes auroraFloat {
+      0% { transform: translate(0%, 0%) scale(1); }
+      50% { transform: translate(8%, -6%) scale(1.18); }
+      100% { transform: translate(-6%, 7%) scale(1.06); }
+    }
+    @keyframes loginParticleRise {
+      0% { transform: translateY(100vh) translateX(0) scale(0.6); opacity: 0; }
+      20% { opacity: 0.75; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) translateX(25px) scale(1.1); opacity: 0; }
+    }
+    @keyframes loginBtnShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .login-aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(70px);
+      opacity: 0.58;
+      pointer-events: none;
+      animation: auroraFloat 10s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+    .login-particle {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255,255,255,0.9), rgba(56,189,248,0.4));
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+      pointer-events: none;
+      z-index: 2;
+      animation: loginParticleRise linear infinite;
+    }
+    .login-btn-animated {
+      background: linear-gradient(270deg, #168BEE, #38BDF8, #8B5CF6, #168BEE);
+      background-size: 300% 300%;
+      animation: loginBtnShimmer 6s ease infinite;
+    }
+    #login-screen.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes kenBurnsZoom {
+      0% { transform: scale(1.0) translate(0%, 0%); }
+      50% { transform: scale(1.1) translate(-1.5%, -1%); }
+      100% { transform: scale(1.04) translate(1%, 1%); }
+    }
+    @keyframes loginProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .login-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      filter: blur(4px) saturate(1.1);
+      transform: scale(1.08);
+      transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 900ms ease, transform 900ms ease;
+      will-change: opacity, transform, filter;
+    }
+    .login-slide.is-active {
+      opacity: 1;
+      filter: blur(0px) saturate(1.12);
+      animation: kenBurnsZoom 12s ease-in-out infinite alternate;
+    }
+    #login-slides-container {
+      transition: transform 250ms ease-out;
+      will-change: transform;
+    }
+    .login-progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.2);
+      z-index: 12;
+      overflow: hidden;
+    }
+    .login-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #168BEE, #38BDF8, #ffffff);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+    }
+    .login-progress-fill.is-running {
+      animation: loginProgress 5s linear forwards;
+    }
+    .login-blend-edge {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(6, 20, 27, 0.88) 0%, rgba(6, 20, 27, 0.65) 38%, rgba(6, 20, 27, 0.25) 68%, rgba(6, 20, 27, 0.1) 100%);
+      z-index: 2;
+    }
+    .login-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: all 280ms ease;
+      cursor: pointer;
+    }
+    .login-dot.is-active {
+      width: 26px;
+      background: #38BDF8;
+      border-color: #ffffff;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ========================================================= -->
+  <!-- SPLIT-SCREEN LOGIN OVERLAY (Scroll to Smoothly Swap Images) -->
+  <!-- ========================================================= -->
+  <div id="login-screen" role="dialog" aria-modal="true" aria-label="Login">
+    <!-- Hidden File Input for Clicking Anywhere Empty to Upload Images or Videos -->
+    <input id="login-image-picker" type="file" accept="image/*,video/*" multiple class="hidden" onchange="handleLoginCustomImages(event)" />
+
+    <!-- Animated Aurora Orbs (Visible behind/around video) -->
+    <div class="login-aurora-orb w-80 h-80 bg-[#168BEE] -top-20 -left-16"></div>
+    <div class="login-aurora-orb w-96 h-96 bg-[#A855F7] -bottom-24 right-10" style="animation-delay: -4s;"></div>
+    <div class="login-aurora-orb w-72 h-72 bg-[#06B6D4] top-1/3 left-1/3" style="animation-delay: -7s;"></div>
+
+    <!-- Floating Glowing Particles -->
+    <div class="login-particle w-2 h-2 left-[10%]" style="animation-duration: 9s; animation-delay: 0s;"></div>
+    <div class="login-particle w-1.5 h-1.5 left-[22%]" style="animation-duration: 12s; animation-delay: -3s;"></div>
+    <div class="login-particle w-2.5 h-2.5 left-[38%]" style="animation-duration: 10s; animation-delay: -5s;"></div>
+    <div class="login-particle w-1.5 h-1.5 left-[55%]" style="animation-duration: 13s; animation-delay: -2s;"></div>
+    <div class="login-particle w-2 h-2 left-[72%]" style="animation-duration: 8.5s; animation-delay: -6s;"></div>
+    <div class="login-particle w-3 h-3 left-[86%]" style="animation-duration: 14s; animation-delay: -4s;"></div>
+
+    <!-- Full-Screen Background Artwork Gallery (Stretches to the Left Side) -->
+    <div id="login-gallery" class="absolute inset-0 w-full h-full overflow-hidden cursor-pointer select-none">
+      <div id="login-slides-container" class="absolute inset-0">
+        <!-- Default Website Background Video (Auto-plays immediately when opening the site) -->
+        <video id="login-default-video" class="login-slide is-active" autoplay muted loop playsinline preload="auto" src="login-bg.mp4" style="opacity:1;object-fit:cover;width:100%;height:100%;"></video>
+      </div>
+      <div class="login-blend-edge"></div>
+
+      <!-- Minimal Dots Only (No Cluttered Labels) -->
+      <div id="login-dots" class="absolute bottom-8 right-8 z-10 flex items-center gap-1.5"></div>
+
+      <!-- Sound Toggle Button for Login Video -->
+      <button id="login-sound-btn" type="button" onclick="toggleLoginVideoSound(event)" class="absolute bottom-7 left-8 z-20 px-3.5 py-2 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md text-white text-xs font-semibold flex items-center gap-1.5 border border-white/20 shadow-lg transition cursor-pointer">
+        <i id="login-sound-icon" data-lucide="volume-x" class="w-4 h-4"></i>
+        <span id="login-sound-label">បើកសំឡេង</span>
+      </button>
+
+      <!-- Auto-Play Progress Bar -->
+      <div class="login-progress-track">
+        <div id="login-progress-fill" class="login-progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Left Column: Seamless Classic Login Form (No Hard Border) -->
+    <div onclick="if(event.target === this || event.target.id === 'login-form-spacer') document.getElementById('login-image-picker').click();" class="w-full lg:w-[46%] min-h-screen flex flex-col justify-between p-8 sm:p-12 lg:p-16 relative z-10 overflow-y-auto cursor-pointer">
+      <div class="flex items-center justify-between pointer-events-none">
+        <div class="flex items-center gap-2 font-display font-extrabold text-lg tracking-tight text-white">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]"></span>
+          <span>SW • 3D SMS</span>
+        </div>
+      </div>
+
+      <div id="login-form-spacer" class="w-full max-w-sm mx-auto my-auto py-8">
+        <h1 class="text-4xl font-bold tracking-tight text-white pointer-events-none drop-shadow" style="font-family: Georgia, 'Noto Sans Khmer', serif;">Welcome back!</h1>
+        <p class="text-sm text-slate-300 mt-2 pointer-events-none">សូមចូលគណនីដើម្បីគ្រប់គ្រងប្រព័ន្ធសាលារៀន 3D។</p>
+
+        <form onsubmit="handleLoginSubmit(event)" onclick="event.stopPropagation()" class="mt-8 space-y-5 cursor-default p-6 rounded-2xl bg-slate-900/55 backdrop-blur-xl border border-white/15 shadow-2xl">
+          <div>
+            <label class="block text-sm font-medium text-slate-200 mb-1.5">Email</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="login-email" type="text" required value="admin@blueschool.edu.kh" placeholder="Enter your email" class="w-full h-11 pl-10 pr-4 rounded-xl bg-slate-950/60 border border-white/15 text-white placeholder:text-slate-400 text-sm focus:outline-none focus:border-[#38BDF8] transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-200 mb-1.5">Password</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="login-password" type="password" required value="123456" placeholder="••••••••" class="w-full h-11 pl-10 pr-4 rounded-xl bg-slate-950/60 border border-white/15 text-white placeholder:text-slate-400 text-sm focus:outline-none focus:border-[#38BDF8] transition" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-300">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="w-3.5 h-3.5 accent-[#168BEE] rounded" />
+              <span>Remember me</span>
+            </label>
+            <button type="button" onclick="showToast('លេខកូដ OTP ត្រូវបានផ្ញើទៅអ៊ីមែលរបស់អ្នក!', 'info')" class="underline hover:text-white">Forgot password?</button>
+          </div>
+
+          <button type="submit" class="w-full h-11 rounded-xl login-btn-animated hover:brightness-110 text-white font-semibold text-sm transition active:scale-[0.99] shadow-lg shadow-[#168BEE]/30">
+            Log in
+          </button>
+        </form>
+
+        <div onclick="event.stopPropagation()" class="mt-6 pt-5 border-t border-white/10 text-xs text-slate-300 cursor-default">
+          <span>Don't have an account? <button type="button" onclick="showToast('បានបើកទម្រង់ចុះឈ្មោះ (Demo Auto-Login)', 'info')" class="font-bold text-white hover:underline">Sign up</button></span>
+        </div>
+      </div>
+
+      <div></div>
+    </div>
+  </div>
+  <!-- Hidden Local Video/Image Picker -->
+  <input id="videoFileInput" type="file" accept="video/*,image/*" class="hidden" onchange="handleVideoUpload(event)" />
+
+  <!-- Cinematic Video & Image Background -->
+  <div id="video-bg-wrapper" aria-hidden="true">
+    <video id="bgVideo" autoplay muted loop playsinline preload="auto"></video>
+    <img id="bgImage" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-90 transition-opacity duration-400" />
+    <div id="video-overlay"></div>
+  </div>
+
+  <!-- Smooth Neon Cursor Spotlight -->
+  <div id="cursor-spotlight" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-sm w-full px-3 pointer-events-none"></div>
+
+  <!-- ========================================================= -->
+  <!-- MAIN APP SHELL (Direct Access, No Blocking Login)         -->
+  <!-- ========================================================= -->
+  <div class="relative z-10 min-h-screen flex pb-20 lg:pb-0">
+
+    <!-- Mobile Slide-Over Sidebar Backdrop -->
+    <div id="mobile-drawer-backdrop" onclick="toggleMobileDrawer(false)" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden"></div>
+
+    <!-- Grouped Sidebar Navigation (Desktop Fixed + Mobile Drawer) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 p-3 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col shrink-0">
+      <div class="ds-card h-full flex flex-col" style="padding: 14px;">
+        <!-- Brand Header -->
+        <div class="sb-brand-card flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#168BEE] to-[#38BDF8] flex items-center justify-center shrink-0 shadow-[0_6px_16px_rgba(22,139,238,0.45)]">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+            </div>
+            <div class="min-w-0">
+              <h1 id="sidebar-school-name" class="font-bold text-[15px] truncate">សាលារៀនទំនើប 3D</h1>
+              <p class="text-[11px] text-ds-neutral truncate">ប្រព័ន្ធគ្រប់គ្រង ២០ មុខងារ</p>
+            </div>
+          </div>
+          <button onclick="toggleMobileDrawer(false)" class="lg:hidden ds-btn ds-btn-secondary ds-btn-icon" style="width:36px;height:36px;min-height:36px;">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Grouped Navigation Container -->
+        <div id="sidebar-nav" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
+
+        <!-- Footer Info -->
+        <div class="pt-3 mt-2 border-t border-ds-surface/70 flex items-center justify-between text-[11px] text-ds-neutral px-1">
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-ds-success animate-pulse shadow-[0_0_8px_#22C55E]"></span>
+            ទិន្នន័យរក្សាទុកស្វ័យប្រវត្តិ
+          </span>
+          <span class="font-display font-bold px-2 py-0.5 rounded-full bg-ds-primary/15 text-ds-primary">v2.0</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 p-3 pb-0">
+        <div class="ds-card flex flex-wrap items-center justify-between gap-2" style="padding: 10px 14px;">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button onclick="toggleMobileDrawer(true)" class="lg:hidden ds-btn ds-btn-secondary ds-btn-icon" aria-label="Open menu">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div class="min-w-0">
+              <h2 id="page-title" class="text-[18px] sm:text-[20px] font-bold truncate">ទិដ្ឋភាពទូទៅ (Dashboard)</h2>
+              <p id="page-subtitle" class="text-[11px] text-ds-neutral truncate">ផ្ទាំងគ្រប់គ្រងសាលារៀនទំនើប 3D</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="triggerVideoPicker()" class="ds-btn ds-btn-secondary text-xs sm:text-sm" style="min-height:40px;padding:0 12px;" title="Upload background video">
+              <i data-lucide="film" class="w-4 h-4 text-ds-primary"></i>
+              <span class="hidden sm:inline">ដូរវីដេអូ</span>
+            </button>
+            <button onclick="toggleVideoPlayback()" class="ds-btn ds-btn-secondary ds-btn-icon" style="width:40px;height:40px;min-height:40px;" title="Play / Pause Video">
+              <i id="video-play-icon" data-lucide="pause" class="w-4 h-4"></i>
+            </button>
+            <div class="hidden md:flex items-center gap-2 px-2.5 h-10 rounded-xl bg-ds-dark/40 border border-ds-surface">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-ds-neutral"></i>
+              <input type="range" min="0.2" max="0.92" step="0.02" value="0.76" oninput="setOverlayOpacity(this.value)" class="w-16 overlay-slider" title="Opacity" />
+            </div>
+            <button onclick="toggleTheme()" class="ds-btn ds-btn-secondary ds-btn-icon" style="width:40px;height:40px;min-height:40px;" title="Dark / Light Mode">
+              <i id="theme-icon" data-lucide="sun" class="w-4 h-4 text-ds-warning"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Content -->
+      <main id="main-content" class="flex-1 p-3 sm:p-4 space-y-4"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-2 pb-2">
+      <div class="ds-card flex items-center justify-around" style="padding: 5px; border-radius: 16px;">
+        <button onclick="navigate('dashboard')" data-bnav="dashboard" class="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-ds-primary">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i><span class="text-[10px] font-medium">ដើម</span>
+        </button>
+        <button onclick="navigate('students')" data-bnav="students" class="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-ds-neutral">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i><span class="text-[10px] font-medium">សិស្ស</span>
+        </button>
+        <button onclick="navigate('attendance')" data-bnav="attendance" class="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-ds-neutral">
+          <i data-lucide="calendar-check" class="w-5 h-5"></i><span class="text-[10px] font-medium">វត្តមាន</span>
+        </button>
+        <button onclick="navigate('exams')" data-bnav="exams" class="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-ds-neutral">
+          <i data-lucide="award" class="w-5 h-5"></i><span class="text-[10px] font-medium">ពិន្ទុ</span>
+        </button>
+        <button onclick="toggleMobileDrawer(true)" class="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-ds-neutral">
+          <i data-lucide="grid" class="w-5 h-5"></i><span class="text-[10px] font-medium">ទាំងអស់</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Universal Modal -->
+  <div id="app-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div id="app-modal-dialog" class="ds-card w-full max-w-lg max-h-[90vh] overflow-y-auto transition-all duration-200">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-ds-surface">
+        <h3 id="modal-title" class="text-[18px] font-bold">បន្ថែមទិន្នន័យ</h3>
+        <button onclick="closeModal()" class="ds-btn ds-btn-secondary ds-btn-icon" style="width:36px;height:36px;min-height:36px;">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // NAVIGATION STRUCTURE: 5 GROUPS COVERING ALL 20 MODULES
+    // =========================================================
+    const NAV_GROUPS = [
+      {
+        id: 'g1',
+        title: 'ផ្ទាំងគ្រប់គ្រង & រដ្ឋបាល',
+        items: [
+          { id: 'dashboard', label: 'ទិដ្ឋភាពទូទៅ (Dashboard)', icon: 'layout-dashboard' },
+          { id: 'admin', label: '1. គ្រប់គ្រងទូទៅ', icon: 'building-2' },
+          { id: 'students', label: '2. គ្រប់គ្រងសិស្ស', icon: 'graduation-cap' },
+          { id: 'teachers', label: '3. គ្រប់គ្រងគ្រូបង្រៀន', icon: 'users' },
+        ]
+      },
+      {
+        id: 'g2',
+        title: 'ការសិក្សា (Academics)',
+        items: [
+          { id: 'subjects', label: '4. មុខវិជ្ជា', icon: 'book-open' },
+          { id: 'classes', label: '5. ថ្នាក់រៀន', icon: 'school' },
+          { id: 'timetable', label: '6. កាលវិភាគ', icon: 'calendar-days' },
+          { id: 'attendance', label: '7. វត្តមាន & QR', icon: 'calendar-check' },
+          { id: 'homework', label: '8. កិច្ចការផ្ទះ', icon: 'clipboard-list' },
+          { id: 'exams', label: '9. ប្រឡង & ពិន្ទុ', icon: 'award' },
+          { id: 'promotion', label: '10. ឡើងថ្នាក់ & បញ្ចប់', icon: 'trending-up' },
+        ]
+      },
+      {
+        id: 'g3',
+        title: 'ហិរញ្ញវត្ថុ & បុគ្គលិក',
+        items: [
+          { id: 'finance', label: '11. ហិរញ្ញវត្ថុ', icon: 'wallet' },
+          { id: 'hr', label: '14. បុគ្គលិក (HR)', icon: 'briefcase' },
+        ]
+      },
+      {
+        id: 'g4',
+        title: 'ជីវិតសាលា & ទំនាក់ទំនង',
+        items: [
+          { id: 'parent', label: '12. អាណាព្យាបាល', icon: 'heart-handshake' },
+          { id: 'library', label: '13. បណ្ណាល័យ', icon: 'library' },
+          { id: 'notifications', label: '15. សេចក្តីជូនដំណឹង', icon: 'bell' },
+          { id: 'documents', label: '16. ឯកសារ', icon: 'file-text' },
+          { id: 'health', label: '17. សុខភាព & សុវត្ថិភាព', icon: 'shield-plus' },
+          { id: 'events', label: '18. សកម្មភាព & ព្រឹត្តិការណ៍', icon: 'party-popper' },
+        ]
+      },
+      {
+        id: 'g5',
+        title: 'របាយការណ៍ & ការកំណត់',
+        items: [
+          { id: 'reports', label: '19. របាយការណ៍ & ស្ថិតិ', icon: 'bar-chart-3' },
+          { id: 'settings', label: '20. សុវត្ថិភាព & ការកំណត់', icon: 'settings' },
+        ]
+      }
+    ];
+
+    // =========================================================
+    // DEFAULT DATA STORE WITH LOCALSTORAGE PERSISTENCE
+    // =========================================================
+    const STORAGE_KEY = 'sms_20_modules_v3';
+    const DEFAULT_CLASSES = (() => {
+      const teachers = ['កញ្ញា លី ស្រីនាង', 'លោក សុខ ដារ៉ា', 'លោក ជួន វិបុល'];
+      const sections = ['A', 'B', 'C'];
+      const list = [];
+      for (let grade = 1; grade <= 12; grade++) {
+        const level = grade <= 6 ? 'បឋម' : grade <= 9 ? 'អនុវិទ្យាល័យ' : 'វិទ្យាល័យ';
+        const block = grade <= 6 ? 'A' : grade <= 9 ? 'B' : 'C';
+        sections.forEach((sec, sIdx) => {
+          list.push({
+            id: `CLS-${grade}${sec}`,
+            name: `ថ្នាក់ទី ${grade}${sec}`,
+            level,
+            room: `${block}${grade}0${sIdx + 1}`,
+            capacity: grade <= 6 ? 35 : 40,
+            count: 28 + ((grade + sIdx * 3) % 8),
+            teacher: teachers[(grade + sIdx) % teachers.length]
+          });
+        });
+      }
+      return list;
+    })();
+
+    const DEFAULT_DB = {
+      school: {
+        name: 'សាលារៀនទំនើប 3D',
+        englishName: '3D Modern Blue School',
+        academicYear: '2026-2027',
+        semester: 'ឆមាសទី ១',
+        shift: 'វេនព្រឹក & រសៀល',
+        address: 'រាជធានីភ្នំពេញ ប្រទេសកម្ពុជា',
+        phone: '012 345 678',
+        email: 'info@blueschool.edu.kh',
+        twoFactor: true,
+        lang: 'km'
+      },
+      students: [
+        { id: 'STU-2026-001', name: 'សុខ ចាន់ដារ៉ា', gender: 'ប្រុស', dob: '2009-04-12', grade: '12A', parent: 'សុខ វិបុល', phone: '012 889 111', address: 'ទួលគោក ភ្នំពេញ', status: 'កំពុងសិក្សា', attendance: 'វត្តមាន' },
+        { id: 'STU-2026-002', name: 'គឹម ស្រីពេជ្រ', gender: 'ស្រី', dob: '2010-08-25', grade: '11B', parent: 'គឹម សុភាព', phone: '098 221 445', address: 'ចំការមន ភ្នំពេញ', status: 'កំពុងសិក្សា', attendance: 'វត្តមាន' },
+        { id: 'STU-2026-003', name: 'ចាន់ វិចិត្រ', gender: 'ប្រុស', dob: '2012-01-19', grade: '9A', parent: 'ចាន់ ដារី', phone: '017 552 900', address: 'ក្រុងសៀមរាប', status: 'កំពុងសិក្សា', attendance: 'មកយឺត' },
+        { id: 'STU-2026-004', name: 'ម៉ៅ រតនា', gender: 'ស្រី', dob: '2015-05-03', grade: '6A', parent: 'ម៉ៅ ហេង', phone: '092 334 778', address: 'ក្រុងបាត់ដំបង', status: 'ផ្ទេរសាលា', attendance: 'សុំច្បាប់' },
+        { id: 'STU-2026-005', name: 'លី វិសាល', gender: 'ប្រុស', dob: '2009-11-14', grade: '12A', parent: 'លី ម៉េង', phone: '089 112 667', address: 'សែនសុខ ភ្នំពេញ', status: 'កំពុងសិក្សា', attendance: 'អវត្តមាន' }
+      ],
+      teachers: [
+        { id: 'TCH-001', name: 'លោក សុខ ដារ៉ា', qualification: 'អនុបណ្ឌិតគណិត', subject: 'គណិតវិទ្យា', classAssigned: '12A, 11B', salary: 650, phone: '012 345 678', rating: 'ល្អប្រសើរ' },
+        { id: 'TCH-002', name: 'កញ្ញា លី ស្រីនាង', qualification: 'បរិញ្ញាបត្រអង់គ្លេស', subject: 'ភាសាអង់គ្លេស', classAssigned: '10A, 9A', salary: 520, phone: '098 221 334', rating: 'ល្អ' },
+        { id: 'TCH-003', name: 'លោក ជួន វិបុល', qualification: 'បរិញ្ញាបត្រ IT', subject: 'បច្ចេកវិទ្យាព័ត៌មាន', classAssigned: '12A, 6A', salary: 600, phone: '017 889 112', rating: 'ល្អប្រសើរ' }
+      ],
+      subjects: [
+        'ភាសាខ្មែរ', 'គណិតវិទ្យា', 'រូបវិទ្យា', 'គីមីវិទ្យា', 'ជីវវិទ្យា',
+        'ប្រវត្តិវិទ្យា', 'ភូមិវិទ្យា', 'សីលធម៌-ពលរដ្ឋវិជ្ជា', 'ភាសាអង់គ្លេស',
+        'បច្ចេកវិទ្យាព័ត៌មាន', 'អប់រំកាយ'
+      ].map((name, i) => ({ id: 'SUB-' + (i + 1), name, level: i < 2 ? 'គ្រប់កម្រិត' : 'អនុ/វិទ្យាល័យ', hours: i < 2 ? 6 : 3 })),
+      classes: DEFAULT_CLASSES,
+      homework: [
+        { id: 'HW-1', title: 'លំហាត់សមីការឌីផេរ៉ង់ស្យែល', subject: 'គណិតវិទ្យា', grade: '12A', due: '2026-12-30', status: 'កំពុងដំណើរការ', link: 'PDF មេរៀនទី៤' },
+        { id: 'HW-2', title: 'អត្ថបទតែងសេចក្តីខ្មែរ', subject: 'ភាសាខ្មែរ', grade: '9A', due: '2026-12-28', status: 'បានបញ្ចប់', link: 'Video ពន្យល់' }
+      ],
+      scores: [
+        { id: 'SC-1', student: 'សុខ ចាន់ដារ៉ា', grade: '12A', khmer: 88, math: 95, physics: 91, english: 86 },
+        { id: 'SC-2', student: 'គឹម ស្រីពេជ្រ', grade: '11B', khmer: 82, math: 78, physics: 75, english: 90 },
+        { id: 'SC-3', student: 'ចាន់ វិចិត្រ', grade: '9A', khmer: 74, math: 68, physics: 70, english: 72 },
+        { id: 'SC-4', student: 'លី វិសាល', grade: '12A', khmer: 45, math: 42, physics: 48, english: 50 }
+      ],
+      finance: [
+        { id: 'INV-101', student: 'សុខ ចាន់ដារ៉ា', type: 'ថ្លៃសិក្សា', amount: 350, discount: 0, status: 'បានបង់', date: '2026-12-20' },
+        { id: 'INV-102', student: 'គឹម ស្រីពេជ្រ', type: 'ថ្លៃសិក្សា', amount: 320, discount: 20, status: 'បានបង់', date: '2026-12-21' },
+        { id: 'INV-103', student: 'ចាន់ វិចិត្រ', type: 'ថ្លៃចុះឈ្មោះ', amount: 150, discount: 0, status: 'មិនទាន់បង់', date: '2026-12-22' }
+      ],
+      expenses: [
+        { id: 'EXP-1', item: 'ប្រាក់ខែគ្រូ និងបុគ្គលិក', amount: 1850, date: '2026-12-25' },
+        { id: 'EXP-2', item: 'ថ្លៃទឹក-ភ្លើង និងអ៊ីនធឺណិត', amount: 280, date: '2026-12-22' }
+      ],
+      hr: [
+        { id: 'EMP-01', name: 'លោក ហេង វិសាល', role: 'នាយកសាលា', dept: 'រដ្ឋបាល', salary: 1200, leave: 'សកម្ម' },
+        { id: 'EMP-02', name: 'លោកស្រី ចាន់ ម៉ាលី', role: 'គណនេយ្យករ', dept: 'ហិរញ្ញវត្ថុ', salary: 700, leave: 'សកម្ម' },
+        { id: 'EMP-03', name: 'លោក កែវ សុភាព', role: 'បណ្ណារក្ស', dept: 'បណ្ណាល័យ', salary: 450, leave: 'សុំច្បាប់ ១ ថ្ងៃ' }
+      ],
+      books: [
+        { id: 'BK-01', title: 'គណិតវិទ្យាថ្នាក់ទី ១២', category: 'វិទ្យាសាស្ត្រ', isbn: '978-999-01', status: 'ទំនេរ', borrower: '-' },
+        { id: 'BK-02', title: 'អក្សរសាស្ត្រខ្មែរទំនើប', category: 'ភាសាខ្មែរ', isbn: '978-999-02', status: 'បានខ្ចី', borrower: 'សុខ ចាន់ដារ៉ា' },
+        { id: 'BK-03', title: 'មូលដ្ឋានគ្រឹះ IT & 3D', category: 'បច្ចេកវិទ្យា', isbn: '978-999-03', status: 'ទំនេរ', borrower: '-' }
+      ],
+      notifications: [
+        { id: 'N-1', title: 'កាលវិភាគប្រឡងឆមាសទី ១', type: 'ការប្រឡង', date: '2026-12-25', read: false },
+        { id: 'N-2', title: 'សូមអាណាព្យាបាលពិនិត្យវត្តមានកូន', type: 'អវត្តមាន', date: '2026-12-24', read: false },
+        { id: 'N-3', title: 'ការជូនដំណឹងអំពីការបង់ថ្លៃសិក្សា', type: 'ហិរញ្ញវត្ថុ', date: '2026-12-22', read: true }
+      ],
+      health: [
+        { id: 'H-1', student: 'សុខ ចាន់ដារ៉ា', allergy: 'គ្មាន', emergency: '012 889 111 (ឪពុក)', note: 'សុខភាពល្អ' },
+        { id: 'H-2', student: 'គឹម ស្រីពេជ្រ', allergy: 'អាឡែស៊ីធូលី', emergency: '098 221 445 (ម្តាយ)', note: 'ត្រូវការពាក់ម៉ាស' }
+      ],
+      events: [
+        { id: 'EV-1', title: 'ការប្រកួតកីឡាបាល់ទាត់ប្រចាំឆ្នាំ', type: 'កីឡា', date: '2027-01-10', place: 'ទីលានសាលា' },
+        { id: 'EV-2', title: 'កិច្ចប្រជុំអាណាព្យាបាលសិស្ស', type: 'កិច្ចប្រជុំ', date: '2027-01-18', place: 'សាលប្រជុំធំ' }
+      ],
+      auditLogs: [
+        { time: '2026-12-25 21:40', action: 'ចាប់ផ្តើមប្រព័ន្ធ 3D Modern Blue School v2.0' },
+        { time: '2026-12-25 21:42', action: 'បានផ្ទុកទិន្នន័យសិស្ស និងគ្រូបង្រៀនដោយជោគជ័យ' }
+      ]
+    };
+
+    let DB = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || JSON.parse(JSON.stringify(DEFAULT_DB));
+    let currentPage = 'dashboard';
+    let expandedGroups = { g1: true, g2: true, g3: false, g4: false, g5: false };
+    let activeCharts = [];
+
+    function saveDB(logText) {
+      if (logText) {
+        DB.auditLogs.unshift({ time: new Date().toISOString().slice(0, 16).replace('T', ' '), action: logText });
+        if (DB.auditLogs.length > 25) DB.auditLogs.pop();
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+    }
+
+    function refreshIcons() { if (window.lucide) lucide.createIcons(); }
+
+    function showToast(msg, type = 'success') {
+      const colors = { success: '#22C55E', warning: '#F59E0B', error: '#EF4444', info: '#168BEE' };
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'ds-card pointer-events-auto flex items-center gap-2.5 text-sm font-medium';
+      el.style.cssText = `padding:10px 14px;border-color:${colors[type] || colors.info};`;
+      el.innerHTML = `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${colors[type]}"></span><span>${msg}</span>`;
+      c.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2600);
+    }
+
+    // ---------- VIDEO & THEME ----------
+    function triggerVideoPicker() { document.getElementById('videoFileInput').click(); }
+    function handleVideoUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const v = document.getElementById('bgVideo');
+      const img = document.getElementById('bgImage');
+      const url = URL.createObjectURL(file);
+      if (file.type.startsWith('image/')) {
+        v.pause();
+        v.classList.add('hidden');
+        if (img) {
+          img.src = url;
+          img.classList.remove('hidden');
+          img.style.opacity = '0.9';
+        }
+        showToast(`បានដាក់រូបភាព "${file.name}"`, 'success');
+      } else {
+        if (img) {
+          img.classList.add('hidden');
+          img.removeAttribute('src');
+        }
+        v.classList.remove('hidden');
+        v.src = url;
+        v.style.opacity = '0.9';
+        v.play().catch(() => {});
+        showToast(`បានផ្ទុកវីដេអូ "${file.name}"`, 'success');
+      }
+    }
+    function toggleVideoPlayback() {
+      const v = document.getElementById('bgVideo');
+      const icon = document.getElementById('video-play-icon');
+      if (v.paused) { v.play().catch(() => {}); icon.setAttribute('data-lucide', 'pause'); }
+      else { v.pause(); icon.setAttribute('data-lucide', 'play'); }
+      refreshIcons();
+    }
+    function setOverlayOpacity(val) {
+      document.documentElement.style.setProperty('--video-overlay-opacity', val);
+      document.querySelectorAll('.overlay-slider').forEach(s => s.value = val);
+    }
+    document.getElementById('bgVideo').addEventListener('error', function() { this.style.opacity = '0'; });
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').setAttribute('data-lucide', dark ? 'sun' : 'moon');
+      refreshIcons();
+      if (currentPage === 'dashboard' || currentPage === 'reports') renderPage(currentPage);
+      showToast(dark ? 'Dark Mode' : 'Light Mode', 'info');
+    }
+
+    // ---------- SIDEBAR & NAVIGATION ----------
+    const GROUP_COLORS = {
+      g1: { color: '#38BDF8', bg: 'rgba(56, 189, 248, 0.14)' },
+      g2: { color: '#A855F7', bg: 'rgba(168, 85, 247, 0.14)' },
+      g3: { color: '#22C55E', bg: 'rgba(34, 197, 94, 0.14)' },
+      g4: { color: '#F59E0B', bg: 'rgba(245, 158, 11, 0.14)' },
+      g5: { color: '#EC4899', bg: 'rgba(236, 72, 153, 0.14)' }
+    };
+
+    function renderSidebar() {
+      document.getElementById('sidebar-school-name').textContent = DB.school.name;
+      const nav = document.getElementById('sidebar-nav');
+      nav.innerHTML = NAV_GROUPS.map(g => {
+        const gc = GROUP_COLORS[g.id] || { color: '#168BEE', bg: 'rgba(22,139,238,0.14)' };
+        const isOpen = !!expandedGroups[g.id];
+        return `
+        <div class="sb-group-card">
+          <button onclick="toggleGroup('${g.id}')" class="sb-group-btn">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${gc.color};box-shadow:0 0 8px ${gc.color}88;"></span>
+              <span class="text-[11px] font-bold uppercase tracking-wide truncate" style="color:${isOpen ? '#ffffff' : '#9BA8AB'};">${g.title}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-[10px] font-display font-bold px-1.5 py-0.5 rounded-md" style="background:${gc.bg};color:${gc.color};">${g.items.length}</span>
+              <i data-lucide="${isOpen ? 'chevron-down' : 'chevron-right'}" class="w-3.5 h-3.5 text-ds-neutral"></i>
+            </div>
+          </button>
+          <div class="space-y-1 mt-1.5 px-0.5 ${isOpen ? '' : 'hidden'}">
+            ${g.items.map(it => {
+              const active = currentPage === it.id;
+              return `
+              <button onclick="navigate('${it.id}')" class="sb-nav-item ${active ? 'is-active' : 'text-ds-neutral'}">
+                <span class="sb-icon-box" style="background:${active ? 'rgba(255,255,255,0.22)' : gc.bg};color:${active ? '#ffffff' : gc.color};">
+                  <i data-lucide="${it.icon}" class="w-4 h-4"></i>
+                </span>
+                <span class="truncate text-left flex-1">${it.label}</span>
+                ${active ? '<span class="w-1.5 h-1.5 rounded-full bg-white shadow"></span>' : ''}
+              </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+        `;
+      }).join('');
+      refreshIcons();
+    }
+
+    function toggleGroup(id) {
+      expandedGroups[id] = !expandedGroups[id];
+      renderSidebar();
+    }
+
+    function toggleMobileDrawer(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('mobile-drawer-backdrop');
+      if (open) { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); }
+      else { sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
+    }
+
+    function navigate(pageId) {
+      currentPage = pageId;
+      NAV_GROUPS.forEach(g => { if (g.items.some(i => i.id === pageId)) expandedGroups[g.id] = true; });
+      toggleMobileDrawer(false);
+      document.querySelectorAll('[data-bnav]').forEach(b => {
+        b.classList.toggle('text-ds-primary', b.dataset.bnav === pageId);
+        b.classList.toggle('text-ds-neutral', b.dataset.bnav !== pageId);
+      });
+      renderSidebar();
+      renderPage(pageId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- MODAL ----------
+    function openModal(title, html, size = 'md') {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = html;
+      const dlg = document.getElementById('app-modal-dialog');
+      if (dlg) {
+        dlg.classList.remove('max-w-lg', 'max-w-5xl');
+        dlg.classList.add(size === 'xl' ? 'max-w-5xl' : 'max-w-lg');
+      }
+      const m = document.getElementById('app-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      refreshIcons();
+    }
+    function closeModal() {
+      const m = document.getElementById('app-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    // ---------- CSV & JSON EXPORT ----------
+    function downloadCSV(filename, rows) {
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = filename;
+      a.click();
+      showToast(`បានទាញយក ${filename}`, 'success');
+    }
+    function downloadBackupJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' }));
+      a.download = `sms-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      showToast('បានទាញយក Backup JSON រួចរាល់', 'success');
+    }
+
+    // ---------- PAGE RENDERERS ----------
+    function destroyCharts() { activeCharts.forEach(c => c.destroy()); activeCharts = []; }
+
+    function renderPage(id) {
+      destroyCharts();
+      let meta = { label: 'ទិដ្ឋភាពទូទៅ', icon: 'layout-dashboard' };
+      NAV_GROUPS.forEach(g => g.items.forEach(i => { if (i.id === id) meta = i; }));
+      document.getElementById('page-title').textContent = meta.label;
+      document.getElementById('page-subtitle').textContent = `${DB.school.name} • ឆ្នាំសិក្សា ${DB.school.academicYear}`;
+
+      const mc = document.getElementById('main-content');
+      const views = {
+        dashboard: renderDashboard,
+        admin: renderAdmin,
+        students: renderStudents,
+        teachers: renderTeachers,
+        subjects: renderSubjects,
+        classes: renderClasses,
+        timetable: renderTimetable,
+        attendance: renderAttendance,
+        homework: renderHomework,
+        exams: renderExams,
+        promotion: renderPromotion,
+        finance: renderFinance,
+        hr: renderHR,
+        parent: renderParent,
+        library: renderLibrary,
+        notifications: renderNotifications,
+        documents: renderDocuments,
+        health: renderHealth,
+        events: renderEvents,
+        reports: renderReports,
+        settings: renderSettings
+      };
+      mc.innerHTML = `<div class="page-animate space-y-4">${(views[id] || renderDashboard)()}</div>`;
+      refreshIcons();
+      if (id === 'dashboard') initDashboardCharts();
+      if (id === 'reports') initReportChart();
+      if (id === 'timetable') initTimetableEffects();
+      if (id === 'students') initStudentScrollEffects();
+      if (id === 'classes') initClassScrollEffects();
+    }
+
+    // --- 0. DASHBOARD ---
+    function renderDashboard() {
+      const totalRevenue = DB.finance.filter(f => f.status === 'បានបង់').reduce((sum, f) => sum + Number(f.amount) - Number(f.discount || 0), 0);
+      const presentCount = DB.students.filter(s => s.attendance === 'វត្តមាន').length;
+      const attRate = DB.students.length ? Math.round((presentCount / DB.students.length) * 100) : 0;
+
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+          <div class="ds-card flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs text-ds-neutral">សិស្សសរុប</p>
+              <h3 class="text-2xl font-bold font-display mt-1">${DB.students.length}</h3>
+              <p class="text-[11px] text-ds-success mt-1">កំពុងសិក្សា ${DB.students.filter(s => s.status === 'កំពុងសិក្សា').length} នាក់</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-ds-primary/15 text-ds-primary flex items-center justify-center shrink-0">
+              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="ds-card flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs text-ds-neutral">គ្រូបង្រៀន</p>
+              <h3 class="text-2xl font-bold font-display mt-1">${DB.teachers.length}</h3>
+              <p class="text-[11px] text-ds-neutral mt-1">${DB.classes.length} ថ្នាក់រៀន</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="ds-card flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs text-ds-neutral">អត្រាវត្តមានថ្ងៃនេះ</p>
+              <h3 class="text-2xl font-bold font-display mt-1 text-ds-success">${attRate}%</h3>
+              <p class="text-[11px] text-ds-neutral mt-1">វត្តមាន ${presentCount}/${DB.students.length} នាក់</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-ds-success/15 text-ds-success flex items-center justify-center shrink-0">
+              <i data-lucide="calendar-check" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="ds-card flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs text-ds-neutral">ចំណូលសរុប</p>
+              <h3 class="text-2xl font-bold font-display mt-1 text-ds-warning">$${totalRevenue}</h3>
+              <p class="text-[11px] text-ds-neutral mt-1">សៀវភៅ ${DB.books.length} ក្បាល</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-ds-warning/15 text-ds-warning flex items-center justify-center shrink-0">
+              <i data-lucide="wallet" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="ds-card space-y-3">
+            <h3 class="font-bold text-sm">ទិដ្ឋភាពទូទៅសាលារៀន</h3>
+            <div class="h-64"><canvas id="dashBarChart"></canvas></div>
+          </div>
+          <div class="ds-card space-y-3">
+            <h3 class="font-bold text-sm">សកម្មភាពថ្មីៗ</h3>
+            <div class="space-y-2 max-h-64 overflow-y-auto text-xs">
+              ${DB.auditLogs.slice(0, 6).map(l => `
+                <div class="p-2.5 rounded-xl bg-ds-dark/40 border border-ds-surface/60 flex items-center justify-between gap-2">
+                  <span class="truncate">${l.action}</span>
+                  <span class="text-ds-neutral font-display shrink-0">${l.time}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initDashboardCharts() {
+      const c = document.getElementById('dashBarChart')?.getContext('2d');
+      const txt = document.documentElement.classList.contains('dark') ? '#CCD0CF' : '#06141B';
+      if (c && window.Chart) {
+        activeCharts.push(new Chart(c, {
+          type: 'bar',
+          data: {
+            labels: ['សិស្ស', 'គ្រូ', 'ថ្នាក់', 'មុខវិជ្ជា', 'សៀវភៅ'],
+            datasets: [{ label: 'ចំនួន', data: [DB.students.length, DB.teachers.length, DB.classes.length, DB.subjects.length, DB.books.length], backgroundColor: '#168BEE', borderRadius: 10 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: txt } } }, scales: { x: { ticks: { color: txt } }, y: { ticks: { color: txt } } } }
+        }));
+      }
+    }
+
+    // --- PDF.JS CANVAS READER STATE & HELPERS ---
+    let pdfDocInstance = null;
+    let pdfCurrentPage = 1;
+    let pdfCurrentScale = 1.25;
+
+    async function renderPdfPage(num) {
+      if (!pdfDocInstance) return;
+      const canvas = document.getElementById('pdf-reader-canvas');
+      const info = document.getElementById('pdf-page-info');
+      if (!canvas) return;
+      try {
+        const page = await pdfDocInstance.getPage(num);
+        const viewport = page.getViewport({ scale: pdfCurrentScale });
+        const ctx = canvas.getContext('2d');
+        canvas.height = viewport.height;
+        canvas.width = viewport.width;
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        if (info) info.textContent = `ទំព័រ ${num} / ${pdfDocInstance.numPages}`;
+      } catch (err) {
+        console.error('PDF render page error:', err);
+      }
+    }
+
+    function pdfPrevPage() {
+      if (pdfDocInstance && pdfCurrentPage > 1) {
+        pdfCurrentPage--;
+        renderPdfPage(pdfCurrentPage);
+      }
+    }
+
+    function pdfNextPage() {
+      if (pdfDocInstance && pdfCurrentPage < pdfDocInstance.numPages) {
+        pdfCurrentPage++;
+        renderPdfPage(pdfCurrentPage);
+      }
+    }
+
+    function pdfZoom(delta) {
+      if (!pdfDocInstance) return;
+      pdfCurrentScale = Math.min(2.5, Math.max(0.6, pdfCurrentScale + delta));
+      renderPdfPage(pdfCurrentPage);
+    }
+
+    function openBookReader(bookId) {
+      const b = DB.books.find(x => x.id === bookId);
+      if (!b || (!b.fileData && !b.fileUrl)) {
+        showToast('សៀវភៅនេះមិនទាន់មាន File សម្រាប់អានទេ', 'warning');
+        return;
+      }
+      const isText = b.fileType === 'text/plain' || String(b.fileName || '').toLowerCase().endsWith('.txt');
+      let readerHtml = '';
+      if (isText && b.fileData) {
+        const safeText = b.fileData.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        readerHtml = `<div class="p-4 rounded-2xl bg-ds-dark/60 border border-ds-surface max-h-[70vh] overflow-y-auto whitespace-pre-wrap text-sm leading-relaxed">${safeText}</div>`;
+        openModal(`អានសៀវភៅ • ${b.title}`, readerHtml, 'xl');
+        return;
+      }
+
+      let rawSrc = b.fileData || b.fileUrl;
+      let blobUrl = rawSrc;
+      let pdfBytes = null;
+
+      if (rawSrc && rawSrc.startsWith('data:application/pdf')) {
+        try {
+          const parts = rawSrc.split(',');
+          const byteStr = atob(parts[1] || '');
+          const bytes = new Uint8Array(byteStr.length);
+          for (let i = 0; i < byteStr.length; i++) bytes[i] = byteStr.charCodeAt(i);
+          pdfBytes = bytes;
+          blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+        } catch (err) {
+          console.error('PDF Blob conversion failed:', err);
+        }
+      }
+
+      readerHtml = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-ds-neutral truncate max-w-[260px]">${b.fileName || b.title}</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="pdfPrevPage()" class="ds-btn ds-btn-secondary text-xs" style="min-height:32px;padding:0 10px;">◀ ទំព័រមុន</button>
+              <span id="pdf-page-info" class="px-2.5 py-1 rounded-lg bg-ds-dark/60 border border-ds-surface font-display font-bold text-ds-primary">កំពុងផ្ទុក...</span>
+              <button type="button" onclick="pdfNextPage()" class="ds-btn ds-btn-secondary text-xs" style="min-height:32px;padding:0 10px;">ទំព័របន្ទាប់ ▶</button>
+              <button type="button" onclick="pdfZoom(-0.2)" class="ds-btn ds-btn-secondary text-xs" style="min-height:32px;padding:0 10px;">−</button>
+              <button type="button" onclick="pdfZoom(0.2)" class="ds-btn ds-btn-secondary text-xs" style="min-height:32px;padding:0 10px;">+</button>
+              <a href="${blobUrl}" target="_blank" rel="noopener" class="ds-btn ds-btn-primary text-xs shrink-0" style="min-height:32px;padding:0 10px;">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>បើកផ្ទាំងថ្មី
+              </a>
+              <a href="${blobUrl}" download="${b.fileName || b.title + '.pdf'}" class="ds-btn ds-btn-outline text-xs shrink-0" style="min-height:32px;padding:0 10px;">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>ទាញយក
+              </a>
+            </div>
+          </div>
+          <div class="w-full h-[68vh] overflow-auto rounded-2xl border border-ds-surface bg-[#0b1822] flex justify-center items-start p-4">
+            <canvas id="pdf-reader-canvas" class="rounded-lg shadow-2xl max-w-none"></canvas>
+          </div>
+        </div>
+      `;
+      openModal(`អានសៀវភៅ • ${b.title}`, readerHtml, 'xl');
+
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const loadingTask = pdfBytes ? pdfjsLib.getDocument({ data: pdfBytes }) : pdfjsLib.getDocument(rawSrc);
+        loadingTask.promise.then(doc => {
+          pdfDocInstance = doc;
+          pdfCurrentPage = 1;
+          pdfCurrentScale = 1.25;
+          renderPdfPage(1);
+        }).catch(err => {
+          console.error('PDF.js load error:', err);
+          const info = document.getElementById('pdf-page-info');
+          if (info) info.textContent = 'សូមចុច "ទាញយក" ដើម្បីបើក';
+          showToast('មិនអាចបង្ហាញ PDF ក្នុងផ្ទាំងនេះបានទេ សូមចុច "ទាញយក" ឬ "បើកផ្ទាំងថ្មី"', 'warning');
+        });
+      }
+    }
+
+    // --- 1. ADMINISTRATION ---
+    function renderAdmin() {
+      const roles = [
+        { name: 'Super Admin', desc: 'សិទ្ធិពេញលេញលើប្រព័ន្ធទាំងមូល', color: '#168BEE', icon: 'shield-check' },
+        { name: 'នាយកសាលា (Director)', desc: 'មើលរបាយការណ៍ និងអនុម័ត', color: '#22C55E', icon: 'crown' },
+        { name: 'គ្រូបង្រៀន (Teacher)', desc: 'វត្តមាន កិច្ចការផ្ទះ និងពិន្ទុ', color: '#A855F7', icon: 'book-open-check' },
+        { name: 'គណនេយ្យករ (Accountant)', desc: 'វិក្កយបត្រ និងហិរញ្ញវត្ថុ', color: '#F59E0B', icon: 'wallet' },
+        { name: 'សិស្ស & អាណាព្យាបាល', desc: 'មើលកាលវិភាគ វត្តមាន និងលទ្ធផល', color: '#38BDF8', icon: 'users' }
+      ];
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="ds-card admin-card admin-stagger space-y-4">
+            <div class="flex items-center gap-3 pb-3 border-b border-ds-surface/70">
+              <div class="w-12 h-12 rounded-2xl bg-ds-primary/15 text-ds-primary flex items-center justify-center shrink-0">
+                <i data-lucide="building-2" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg">ព័ត៌មានសាលារៀន</h3>
+                <p class="text-xs text-ds-neutral">${DB.school.englishName} • ${DB.school.academicYear}</p>
+              </div>
+            </div>
+            <form onsubmit="saveSchoolInfo(event)" class="space-y-3">
+              <div><label class="text-xs text-ds-neutral block mb-1">ឈ្មោះសាលា (ខ្មែរ)</label><input name="name" value="${DB.school.name}" class="ds-input" /></div>
+              <div><label class="text-xs text-ds-neutral block mb-1">ឈ្មោះសាលា (អង់គ្លេស)</label><input name="englishName" value="${DB.school.englishName}" class="ds-input" /></div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="text-xs text-ds-neutral block mb-1">ឆ្នាំសិក្សា</label><input name="academicYear" value="${DB.school.academicYear}" class="ds-input font-display" /></div>
+                <div><label class="text-xs text-ds-neutral block mb-1">ឆមាស</label><input name="semester" value="${DB.school.semester}" class="ds-input" /></div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="text-xs text-ds-neutral block mb-1">លេខទូរស័ព្ទ</label><input name="phone" value="${DB.school.phone}" class="ds-input font-display" /></div>
+                <div><label class="text-xs text-ds-neutral block mb-1">អ៊ីមែល</label><input name="email" value="${DB.school.email}" class="ds-input font-display" /></div>
+              </div>
+              <div><label class="text-xs text-ds-neutral block mb-1">អាសយដ្ឋាន</label><input name="address" value="${DB.school.address}" class="ds-input" /></div>
+              <button type="submit" class="ds-btn ds-btn-primary w-full"><i data-lucide="save" class="w-4 h-4"></i>រក្សាទុកព័ត៌មានសាលា</button>
+            </form>
+          </div>
+          <div class="ds-card admin-card admin-stagger space-y-3" style="animation-delay:80ms;">
+            <div class="flex items-center gap-2.5 pb-3 border-b border-ds-surface/70">
+              <i data-lucide="shield" class="w-5 h-5 text-ds-success"></i>
+              <h3 class="font-bold text-lg">រចនាសម្ព័ន្ធ និងសិទ្ធិអ្នកប្រើប្រាស់ (RBAC)</h3>
+            </div>
+            <div class="space-y-2.5">
+              ${roles.map((r, i) => `
+                <div class="admin-role-item admin-stagger p-3.5 rounded-2xl bg-ds-dark/45 border border-ds-surface flex items-center justify-between gap-3" style="animation-delay:${120 + i * 50}ms;">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background:${r.color}20;color:${r.color};">
+                      <i data-lucide="${r.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="font-bold text-sm" style="color:${r.color};">${r.name}</p>
+                      <p class="text-xs text-ds-neutral truncate">${r.desc}</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-ds-success/15 text-ds-success flex items-center gap-1.5 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ds-success animate-pulse"></span>សកម្ម
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function saveSchoolInfo(e) {
+      e.preventDefault();
+      Object.assign(DB.school, Object.fromEntries(new FormData(e.target)));
+      saveDB('បានកែប្រែព័ត៌មានសាលារៀន');
+      renderSidebar();
+      renderPage('admin');
+      showToast('បានរក្សាទុកព័ត៌មានសាលា', 'success');
+    }
+
+    // --- 2. STUDENTS (Clean Name-Only Scroll Cards + Click for Profile + Auto ID) ---
+    let studentSearchQuery = '';
+    function renderStudentAvatar(s, sizeClass = 'w-10 h-10', textClass = 'text-sm') {
+      const bg = s.gender === 'ស្រី'
+        ? 'linear-gradient(135deg,#A855F7,#EC4899)'
+        : 'linear-gradient(135deg,#168BEE,#38BDF8)';
+      if (s.photo) {
+        return `<img src="${s.photo}" alt="${s.name}" class="${sizeClass} rounded-xl object-cover shrink-0 shadow border border-white/15" onerror="this.style.display='none'" />`;
+      }
+      return `<div class="${sizeClass} rounded-xl flex items-center justify-center text-white font-bold ${textClass} shrink-0 shadow" style="background:${bg};">${(s.name || 'ស').trim().charAt(0)}</div>`;
+    }
+    function handleStudentPhotoUpload(e, studentId) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const s = DB.students.find(x => x.id === studentId);
+        if (s) {
+          s.photo = ev.target.result;
+          saveDB(`បានប្ដូររូបថតសិស្ស: ${s.name}`);
+          renderPage(currentPage);
+          if (currentPage === 'students') openStudentProfile(studentId);
+          showToast('បានអាប់ដេតរូបថតសិស្សជោគជ័យ!', 'success');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+    function renderStudents() {
+      const q = studentSearchQuery.trim().toLowerCase();
+      const filtered = DB.students.filter(s => !q || (s.name || '').toLowerCase().includes(q) || (s.id || '').toLowerCase().includes(q));
+      return `
+        <div class="ds-card flex flex-wrap items-center justify-between gap-3">
+          <div class="relative flex-1 min-w-[200px] max-w-sm">
+            <i data-lucide="search" class="w-4 h-4 text-ds-neutral absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" value="${studentSearchQuery}" oninput="studentSearchQuery=this.value;renderPage('students');" placeholder="ស្វែងរកឈ្មោះសិស្ស..." class="ds-input pl-10" />
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-ds-primary/15 text-ds-primary">សរុប ${filtered.length} នាក់</span>
+            <button onclick="downloadCSV('students.csv', [['ID','Name','Gender','Grade','Parent','Phone','Status'], ...DB.students.map(s=>[s.id,s.name,s.gender,s.grade,s.parent,s.phone,s.status])])" class="ds-btn ds-btn-secondary text-xs" style="min-height:40px;"><i data-lucide="download" class="w-4 h-4"></i>CSV</button>
+            <button onclick="openAddStudent()" class="ds-btn ds-btn-primary text-xs" style="min-height:40px;"><i data-lucide="user-plus" class="w-4 h-4"></i>ចុះឈ្មោះសិស្សថ្មី</button>
+          </div>
+        </div>
+        <div class="ds-card relative" style="padding:0;">
+          <div class="tt-progress-track"><div id="stu-progress-bar" class="tt-progress-bar"></div></div>
+          <div id="stu-scroll-container" class="stu-scroll-container p-3 sm:p-4">
+            <p class="text-xs text-ds-neutral mb-3 flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-ds-primary"></i>ចុចលើឈ្មោះសិស្ស ដើម្បីមើលប្រវត្តិ និងព័ត៌មានលម្អិត</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${filtered.map((s, idx) => `
+                <button type="button" onclick="openStudentProfile('${s.id}')" class="stu-name-card stu-reveal text-left flex items-center justify-between gap-3 w-full" style="transition-delay:${idx * 35}ms;">
+                  <div class="flex items-center gap-3 min-w-0">
+                    ${renderStudentAvatar(s, 'w-11 h-11', 'text-sm')}
+                    <div class="min-w-0">
+                      <p class="font-bold text-sm truncate">${s.name}</p>
+                      <p class="text-[11px] flex items-center gap-1.5 mt-0.5 text-ds-neutral">
+                        <span class="w-2 h-2 rounded-full ${s.status === 'កំពុងសិក្សា' ? 'bg-ds-success' : 'bg-ds-warning'}"></span>
+                        ${s.status === 'កំពុងសិក្សា' ? 'ចុចមើលប្រវត្តិ' : s.status}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="w-7 h-7 rounded-lg bg-ds-primary/15 text-ds-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </div>
+                </button>
+              `).join('') || '<p class="text-sm text-ds-neutral col-span-full text-center py-8">រកមិនឃើញឈ្មោះសិស្សទេ</p>'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function initStudentScrollEffects() {
+      const container = document.getElementById('stu-scroll-container');
+      const bar = document.getElementById('stu-progress-bar');
+      if (container && bar) {
+        const update = () => {
+          const max = container.scrollHeight - container.clientHeight;
+          bar.style.width = `${max > 0 ? Math.max((container.scrollTop / max) * 100, 8) : 100}%`;
+        };
+        container.addEventListener('scroll', update, { passive: true });
+        update();
+      }
+      const cards = document.querySelectorAll('#stu-scroll-container .stu-reveal');
+      if ('IntersectionObserver' in window && cards.length) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('is-visible');
+          });
+        }, { root: container || null, threshold: 0.05 });
+        cards.forEach(c => obs.observe(c));
+      } else {
+        cards.forEach(c => c.classList.add('is-visible'));
+      }
+    }
+
+    // ---------- HELPER: CALCULATE AGE FROM DOB ----------
+    function calcAge(dob) {
+      if (!dob) return '-';
+      const d = new Date(dob);
+      if (isNaN(d.getTime())) return '-';
+      const today = new Date();
+      let age = today.getFullYear() - d.getFullYear();
+      const m = today.getMonth() - d.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < d.getDate())) age--;
+      return age >= 0 ? `${age} ឆ្នាំ` : '-';
+    }
+
+    function openStudentProfile(id) {
+      const s = DB.students.find(x => x.id === id);
+      if (!s) return;
+      openModal(`ប្រវត្តិ និងព័ត៌មានសិស្ស`, `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-ds-dark/45 border border-ds-surface">
+            <div class="flex items-center gap-3 min-w-0">
+              ${renderStudentAvatar(s, 'w-14 h-14', 'text-lg')}
+              <div class="min-w-0">
+                <h4 class="font-bold text-base truncate">${s.name}</h4>
+                <p class="text-xs text-ds-primary font-display">${s.id} • ថ្នាក់ទី ${s.grade}</p>
+              </div>
+            </div>
+            <label class="ds-btn ds-btn-secondary text-[11px] cursor-pointer shrink-0" style="min-height:34px;padding:0 10px;">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i>ដូររូបថត
+              <input type="file" accept="image/*" class="hidden" onchange="handleStudentPhotoUpload(event, '${s.id}')" />
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-sm">
+            <div class="p-2.5 rounded-xl bg-ds-dark/35 border border-ds-surface/60"><span class="text-[11px] text-ds-neutral block">ភេទ</span><b>${s.gender}</b></div>
+            <div class="p-2.5 rounded-xl bg-ds-dark/35 border border-ds-surface/60"><span class="text-[11px] text-ds-neutral block">អាយុ</span><b class="text-ds-primary">${calcAge(s.dob)}</b></div>
+            <div class="p-2.5 rounded-xl bg-ds-dark/35 border border-ds-surface/60"><span class="text-[11px] text-ds-neutral block">ថ្ងៃខែឆ្នាំកំណើត</span><b class="font-display">${s.dob || '-'}</b></div>
+            <div class="p-2.5 rounded-xl bg-ds-dark/35 border border-ds-surface/60"><span class="text-[11px] text-ds-neutral block">ស្ថានភាព</span><b class="text-ds-success">${s.status}</b></div>
+            <div class="p-2.5 rounded-xl bg-ds-dark/35 border border-ds-surface/60"><span class="text-[11px] text-ds-neutral block">ឪពុកម្តាយ / អាណាព្យាបាល</span><b>${s.parent || '-'}</b></div>
+            <div class="p-2.5 rounded-xl bg-ds-dark/35 border border-ds-surface/60"><span class="text-[11px] text-ds-neutral block">លេខទូរស័ព្ទ</span><b class="font-display">${s.phone || '-'}</b></div>
+            <div class="p-2.5 rounded-xl bg-ds-dark/35 border border-ds-surface/60 col-span-2"><span class="text-[11px] text-ds-neutral block">អាខោន Facebook អាណាព្យាបាល</span>${s.parentFb ? `<a href="${s.parentFb.startsWith('http') ? s.parentFb : 'https://' + s.parentFb}" target="_blank" class="text-ds-primary hover:underline font-display text-xs break-all">${s.parentFb}</a>` : '<span class="text-xs text-ds-neutral">មិនទាន់បានបញ្ចូល</span>'}</div>
+            <div class="p-2.5 rounded-xl bg-ds-dark/35 border border-ds-surface/60 col-span-2"><span class="text-[11px] text-ds-neutral block">អាសយដ្ឋាន</span><b>${s.address || '-'}</b></div>
+            <div class="p-2.5 rounded-xl bg-ds-dark/35 border border-ds-surface/60 col-span-2"><span class="text-[11px] text-ds-neutral block">វត្តមានថ្ងៃនេះ</span><b>${s.attendance}</b></div>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="deleteStudent('${s.id}')" class="ds-btn ds-btn-danger flex-1"><i data-lucide="trash-2" class="w-4 h-4"></i>លុបសិស្ស</button>
+            <button onclick="closeModal()" class="ds-btn ds-btn-secondary flex-1">បិទ</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function generateStudentId() {
+      const year = new Date().getFullYear();
+      let maxNum = 0;
+      DB.students.forEach(s => {
+        const m = String(s.id || '').match(/(\d+)$/);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (n > maxNum) maxNum = n;
+        }
+      });
+      return `STU-${year}-${String(maxNum + 1).padStart(3, '0')}`;
+    }
+
+    function openAddStudent(defaultGrade = '12A') {
+      const autoId = generateStudentId();
+      const classOptions = DB.classes.map(c => {
+        const code = c.id.replace('CLS-', '');
+        return `<option value="${code}" ${code === defaultGrade ? 'selected' : ''}>${c.name} (${c.level})</option>`;
+      }).join('');
+      openModal('ចុះឈ្មោះសិស្សថ្មី', `
+        <form onsubmit="addStudent(event)" class="space-y-3">
+          <div>
+            <label class="text-xs text-ds-neutral block mb-1">លេខសម្គាល់សិស្ស / ID កាត</label>
+            <div class="flex gap-2">
+              <input id="student-id-input" name="id" required value="${autoId}" placeholder="ឧ. STU-2026-006" class="ds-input font-display" />
+              <button type="button" onclick="document.getElementById('student-id-input').value = generateStudentId()" class="ds-btn ds-btn-secondary shrink-0 text-xs" style="min-height:44px;padding:0 12px;">បង្កើតស្វ័យប្រវត្តិ</button>
+            </div>
+          </div>
+          <div><label class="text-xs text-ds-neutral block mb-1">ឈ្មោះពេញសិស្ស</label><input name="name" required placeholder="ឈ្មោះសិស្ស" class="ds-input" /></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs text-ds-neutral block mb-1">ភេទ</label><select name="gender" class="ds-input"><option value="ប្រុស">ប្រុស</option><option value="ស្រី">ស្រី</option></select></div>
+            <div><label class="text-xs text-ds-neutral block mb-1">ថ្ងៃខែឆ្នាំកំណើត</label><input name="dob" type="date" value="2010-01-01" class="ds-input font-display" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs text-ds-neutral block mb-1">ថ្នាក់រៀន</label><select name="grade" class="ds-input font-display">${classOptions}</select></div>
+            <div><label class="text-xs text-ds-neutral block mb-1">ស្ថានភាព</label><select name="status" class="ds-input"><option value="កំពុងសិក្សា">កំពុងសិក្សា</option><option value="ផ្ទេរសាលា">ផ្ទេរសាលា</option></select></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs text-ds-neutral block mb-1">ឈ្មោះអាណាព្យាបាល</label><input name="parent" placeholder="ឪពុក ឬម្តាយ" class="ds-input" /></div>
+            <div><label class="text-xs text-ds-neutral block mb-1">លេខទូរស័ព្ទ</label><input name="phone" placeholder="012 345 678" class="ds-input font-display" /></div>
+          </div>
+          <div><label class="text-xs text-ds-neutral block mb-1">អាសយដ្ឋាន</label><input name="address" placeholder="ភូមិ/ឃុំ/ស្រុក/ខេត្ត" class="ds-input" /></div>
+          <button type="submit" class="ds-btn ds-btn-primary w-full"><i data-lucide="user-plus" class="w-4 h-4"></i>ចុះឈ្មោះសិស្ស</button>
+        </form>
+      `);
+    }
+
+    function addStudent(e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      const newStu = {
+        id: (data.id || generateStudentId()).trim(),
+        name: (data.name || '').trim(),
+        gender: data.gender || 'ប្រុស',
+        dob: data.dob || '',
+        grade: data.grade || '12A',
+        parent: (data.parent || '').trim(),
+        phone: (data.phone || '').trim(),
+        address: (data.address || '').trim(),
+        status: data.status || 'កំពុងសិក្សា',
+        attendance: 'វត្តមាន'
+      };
+      DB.students.unshift(newStu);
+      // Auto-sync new student into exam scores list
+      if (!DB.scores.some(sc => String(sc.student || '').trim() === newStu.name && String(sc.grade || '').toUpperCase() === String(newStu.grade || '').toUpperCase())) {
+        DB.scores.push({ id: 'SC-' + Date.now(), student: newStu.name, grade: newStu.grade, khmer: 0, math: 0, physics: 0, english: 0 });
+      }
+      saveDB(`ចុះឈ្មោះសិស្សថ្មី: ${data.name}`);
+      closeModal();
+      renderPage(currentPage);
+      showToast(`បានចុះឈ្មោះ ${data.name} ជោគជ័យ!`, 'success');
+    }
+
+    function deleteStudent(id) {
+      DB.students = DB.students.filter(s => s.id !== id);
+      saveDB(`បានលុបសិស្ស ID: ${id}`);
+      closeModal();
+      renderPage(currentPage);
+      showToast('បានលុបទិន្នន័យសិស្ស', 'warning');
+    }
+
+    // --- 12. PARENT PORTAL (Grouped by Class + Search + Edit Modal) ---
+    let parentSearchQuery = '';
+    let selectedParentStudentId = '';
+
+    function setParentSearch(q) {
+      parentSearchQuery = q;
+      renderPage('parent');
+      // Keep focus in search input after re-render
+      const el = document.getElementById('parent-search-input');
+      if (el) {
+        el.focus();
+        el.setSelectionRange(q.length, q.length);
+      }
+    }
+
+    function openEditParentModal(id) {
+      const child = DB.students.find(s => s.id === id);
+      if (!child) return;
+      selectedParentStudentId = child.id;
+      const fbUrl = child.parentFb ? (child.parentFb.startsWith('http') ? child.parentFb : `https://${child.parentFb}`) : '';
+      openModal(`អាណាព្យាបាល • ${child.name} (ថ្នាក់ ${child.grade})`, `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-ds-dark/45 border border-ds-surface">
+            <div class="flex items-center gap-3 min-w-0">
+              ${renderStudentAvatar(child, 'w-14 h-14', 'text-xl')}
+              <div class="min-w-0">
+                <h4 class="font-bold text-base truncate">${child.name}</h4>
+                <p class="text-xs text-ds-primary font-display">${child.id} • ថ្នាក់ទី ${child.grade}</p>
+                <p class="text-[11px] text-ds-neutral mt-0.5">${child.gender} • ${calcAge(child.dob)} • វត្តមាន៖ <span class="text-ds-success font-semibold">${child.attendance}</span></p>
+              </div>
+            </div>
+            <label class="ds-btn ds-btn-secondary text-[11px] cursor-pointer shrink-0" style="min-height:34px;padding:0 10px;">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i>ដូររូបថត
+              <input type="file" accept="image/*" class="hidden" onchange="handleStudentPhotoUpload(event, '${child.id}')" />
+            </label>
+          </div>
+          <form onsubmit="saveParentContact(event, '${child.id}')" class="space-y-3">
+            <div>
+              <label class="text-xs text-ds-neutral block mb-1">ឈ្មោះអាណាព្យាបាល</label>
+              <input name="parent" value="${child.parent || ''}" class="ds-input" placeholder="ឈ្មោះឪពុក ឬម្តាយ" />
+            </div>
+            <div>
+              <label class="text-xs text-ds-neutral block mb-1">លេខទូរស័ព្ទអាណាព្យាបាល</label>
+              <input name="phone" value="${child.phone || ''}" class="ds-input font-display" placeholder="012 345 678" />
+            </div>
+            <div>
+              <label class="text-xs text-ds-neutral block mb-1">លីងអាខោន Facebook អាណាព្យាបាល</label>
+              <div class="flex gap-2">
+                <input name="parentFb" value="${child.parentFb || ''}" class="ds-input font-display" placeholder="https://facebook.com/..." />
+                ${fbUrl ? `<a href="${fbUrl}" target="_blank" rel="noopener" class="ds-btn ds-btn-outline shrink-0 text-xs" style="min-height:44px;padding:0 12px;">បើក FB</a>` : ''}
+              </div>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="ds-btn ds-btn-secondary flex-1">បិទ</button>
+              <button type="submit" class="ds-btn ds-btn-primary flex-1"><i data-lucide="save" class="w-4 h-4"></i>រក្សាទុក</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function saveParentContact(e, id) {
+      e.preventDefault();
+      const s = DB.students.find(x => x.id === id);
+      if (!s) return;
+      const data = Object.fromEntries(new FormData(e.target));
+      s.parent = (data.parent || '').trim();
+      s.phone = (data.phone || '').trim();
+      s.parentFb = (data.parentFb || '').trim();
+      saveDB(`កែព័ត៌មានអាណាព្យាបាលសិស្ស: ${s.name}`);
+      closeModal();
+      renderPage('parent');
+      showToast('បានរក្សាទុកលេខទូរស័ព្ទ និងលីង Facebook រួចរាល់!', 'success');
+    }
+
+    function renderParent() {
+      const q = parentSearchQuery.trim().toLowerCase();
+      const filtered = DB.students.filter(s =>
+        !q ||
+        (s.name || '').toLowerCase().includes(q) ||
+        (s.parent || '').toLowerCase().includes(q) ||
+        (s.phone || '').toLowerCase().includes(q) ||
+        (s.grade || '').toLowerCase().includes(q) ||
+        (s.id || '').toLowerCase().includes(q)
+      );
+
+      // Group students who are in the same class into the same card
+      const groupMap = {};
+      filtered.forEach(s => {
+        const key = String(s.grade || 'មិនទាន់កំណត់').trim().toUpperCase();
+        if (!groupMap[key]) groupMap[key] = [];
+        groupMap[key].push(s);
+      });
+
+      const sortedClasses = Object.keys(groupMap).sort((a, b) => {
+        const na = parseInt(a, 10) || 999;
+        const nb = parseInt(b, 10) || 999;
+        if (na !== nb) return na - nb;
+        return a.localeCompare(b);
+      });
+
+      return `
+        <!-- Search Bar & Summary -->
+        <div class="ds-card flex flex-wrap items-center justify-between gap-3">
+          <div class="relative flex-1 min-w-[220px] max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-ds-neutral absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="parent-search-input" type="text" value="${parentSearchQuery}" oninput="setParentSearch(this.value)" placeholder="ស្វែងរកឈ្មោះសិស្ស, អាណាព្យាបាល, លេខទូរស័ព្ទ, ឬថ្នាក់..." class="ds-input pl-10" />
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-3 py-1.5 rounded-full bg-ds-primary/15 text-ds-primary font-bold">ថ្នាក់ ${sortedClasses.length}</span>
+            <span class="px-3 py-1.5 rounded-full bg-ds-success/15 text-ds-success font-bold">សិស្ស ${filtered.length} នាក់</span>
+          </div>
+        </div>
+
+        <!-- Grouped Class Cards -->
+        <div class="space-y-4">
+          ${sortedClasses.length ? sortedClasses.map(cls => {
+            const students = groupMap[cls];
+            return `
+              <div class="ds-card space-y-3">
+                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-ds-surface/70">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-ds-primary/15 text-ds-primary flex items-center justify-center font-display font-bold text-xs">${cls}</div>
+                    <div>
+                      <h4 class="font-bold text-sm">ថ្នាក់ទី ${cls}</h4>
+                      <p class="text-[11px] text-ds-neutral">សិស្ស ${students.length} នាក់</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  ${students.map(s => `
+                    <button type="button" onclick="openEditParentModal('${s.id}')" class="text-left p-3 rounded-xl bg-ds-dark/45 border border-ds-surface/70 hover:border-ds-primary transition flex items-center justify-between gap-2.5">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        ${renderStudentAvatar(s, 'w-10 h-10', 'text-sm')}
+                        <div class="min-w-0">
+                          <p class="font-bold text-sm truncate">${s.name}</p>
+                          <p class="text-[11px] text-ds-neutral truncate">អាណាព្យាបាល៖ ${s.parent || '-'}</p>
+                          <p class="text-[11px] text-ds-primary font-display truncate">${s.phone || 'គ្មានលេខទូរស័ព្ទ'}</p>
+                        </div>
+                      </div>
+                      <i data-lucide="pencil" class="w-4 h-4 text-ds-neutral shrink-0"></i>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('') : '<div class="ds-card text-center py-8 text-sm text-ds-neutral">រកមិនឃើញទិន្នន័យសិស្ស ឬអាណាព្យាបាលទេ</div>'}
+        </div>
+      `;
+    }
+
+    // --- 3. TEACHERS ---
+    let teacherClassFilter = 'all';
+
+    function setTeacherClassFilter(cls) {
+      teacherClassFilter = cls;
+      renderPage('teachers');
+    }
+
+    function renderTeachers() {
+      const classOptions = ['all', ...new Set(DB.classes.map(c => c.id.replace('CLS-', '')))];
+      const filtered = DB.teachers.filter(t => {
+        if (teacherClassFilter === 'all') return true;
+        return String(t.classAssigned || '').toUpperCase().includes(teacherClassFilter.toUpperCase());
+      });
+
+      return `
+        <div class="ds-card flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-ds-neutral">ច្រោះតាមថ្នាក់៖</span>
+            <select onchange="setTeacherClassFilter(this.value)" class="ds-input font-display font-bold text-ds-primary text-xs" style="width:auto;min-width:140px;height:38px;padding:0 12px;">
+              ${classOptions.map(c => `<option value="${c}" ${teacherClassFilter === c ? 'selected' : ''}>${c === 'all' ? 'គ្រប់ថ្នាក់ទាំងអស់' : 'ថ្នាក់ ' + c}</option>`).join('')}
+            </select>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-ds-primary/15 text-ds-primary">សរុប ${filtered.length} នាក់</span>
+          </div>
+          <button onclick="openAddTeacher()" class="ds-btn ds-btn-primary text-xs" style="min-height:38px;">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>ចុះឈ្មោះគ្រូថ្មី
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+          ${filtered.length ? filtered.map(t => `
+            <div class="ds-card flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 text-white font-bold flex items-center justify-center shrink-0">
+                    ${(t.name || 'គ').trim().charAt(0)}
+                  </div>
+                  <div class="min-w-0">
+                    <h4 class="font-bold text-sm truncate">${t.name}</h4>
+                    <p class="text-[11px] text-ds-neutral truncate">${t.qualification || '-'} • ${t.subject || '-'}</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-ds-success/15 text-ds-success shrink-0">${t.rating || 'ល្អ'}</span>
+              </div>
+              <div class="pt-2 border-t border-ds-surface/60 text-xs space-y-1">
+                <p class="flex justify-between gap-2"><span class="text-ds-neutral">ថ្នាក់បង្រៀន៖</span><b class="font-display text-ds-primary">${t.classAssigned || '-'}</b></p>
+                <p class="flex justify-between gap-2"><span class="text-ds-neutral">លេខទូរស័ព្ទ៖</span><b class="font-display">${t.phone || '-'}</b></p>
+                <p class="flex justify-between gap-2"><span class="text-ds-neutral">ប្រាក់ខែ៖</span><b class="font-display text-ds-success">$${t.salary || 0}</b></p>
+              </div>
+              <div class="flex justify-end pt-1">
+                <button onclick="deleteTeacher('${t.id}')" class="ds-btn ds-btn-danger text-xs" style="min-height:32px;padding:0 12px;">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>លុប
+                </button>
+              </div>
+            </div>
+          `).join('') : '<div class="ds-card col-span-full text-center py-8 text-sm text-ds-neutral">មិនមានគ្រូបង្រៀនក្នុងថ្នាក់នេះទេ</div>'}
+        </div>
+      `;
+    }
+
+    function openAddTeacher() {
+      const defaultCls = teacherClassFilter !== 'all' ? teacherClassFilter : '12A';
+      openModal('ចុះឈ្មោះគ្រូបង្រៀនថ្មី', `
+        <form onsubmit="addTeacher(event)" class="space-y-3">
+          <input name="name" required placeholder="ឈ្មោះពេញគ្រូ" class="ds-input" />
+          <input name="qualification" required placeholder="កម្រិតសញ្ញាបត្រ" class="ds-input" />
+          <input name="subject" required placeholder="មុខវិជ្ជា" class="ds-input" />
+          <div>
+            <label class="text-xs text-ds-neutral block mb-1">ថ្នាក់ដែលបង្រៀន (អាចដាក់ច្រើនថ្នាក់ ឧ. 12A, 11B)</label>
+            <input name="classAssigned" required value="${defaultCls}" placeholder="ឧ. 12A, 11B" class="ds-input font-display" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <input name="salary" type="number" required value="550" placeholder="ប្រាក់ខែ ($)" class="ds-input font-display" />
+            <input name="phone" required placeholder="លេខទូរស័ព្ទ" class="ds-input font-display" />
+          </div>
+          <button type="submit" class="ds-btn ds-btn-primary w-full">រក្សាទុក</button>
+        </form>
+      `);
+    }
+
+    function addTeacher(e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      DB.teachers.unshift({ id: 'TCH-' + String(DB.teachers.length + 1).padStart(3, '0'), rating: 'ល្អ', ...data });
+      saveDB(`ចុះឈ្មោះគ្រូថ្មី: ${data.name} (${data.classAssigned})`);
+      closeModal();
+      renderPage('teachers');
+      showToast(`បានចុះឈ្មោះ ${data.name} ចូលថ្នាក់ ${data.classAssigned}`, 'success');
+    }
+
+    function deleteTeacher(id) {
+      DB.teachers = DB.teachers.filter(t => t.id !== id);
+      saveDB(`បានលុបគ្រូ ID: ${id}`);
+      renderPage('teachers');
+      showToast('បានលុបទិន្នន័យគ្រូ', 'warning');
+    }
+
+    // --- 4. SUBJECTS (Organized by Level + Linked to All Class Timetables) ---
+    let subjectLevelFilter = 'all';
+    function setSubjectLevelFilter(lv) {
+      subjectLevelFilter = lv;
+      renderPage('subjects');
+    }
+    function renderSubjects() {
+      const levels = [
+        ['all', `ទាំងអស់ (${DB.subjects.length})`],
+        ['គ្រប់កម្រិត', 'គ្រប់កម្រិត'],
+        ['បឋម', 'បឋម'],
+        ['អនុវិទ្យាល័យ', 'អនុវិទ្យាល័យ'],
+        ['វិទ្យាល័យ', 'វិទ្យាល័យ']
+      ];
+      const filtered = DB.subjects.filter(s => {
+        if (subjectLevelFilter === 'all') return true;
+        if (subjectLevelFilter === 'អនុវិទ្យាល័យ' || subjectLevelFilter === 'វិទ្យាល័យ') {
+          return s.level === subjectLevelFilter || s.level === 'អនុ/វិទ្យាល័យ' || s.level === 'គ្រប់កម្រិត';
+        }
+        return s.level === subjectLevelFilter || (subjectLevelFilter === 'បឋម' && s.level === 'គ្រប់កម្រិត');
+      });
+      const classOptions = DB.classes.map(c => `<option value="${c.id.replace('CLS-','')}">${c.name} (${c.level})</option>`).join('');
+
+      return `
+        <!-- Top Bar: Filter + Quick Timetable Jump + Add Subject -->
+        <div class="ds-card flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            ${levels.map(([val, lbl]) => `
+              <button onclick="setSubjectLevelFilter('${val}')" class="ds-btn text-xs ${subjectLevelFilter === val ? 'ds-btn-primary' : 'ds-btn-secondary'}" style="min-height:38px;padding:0 14px;">${lbl}</button>
+            `).join('')}
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="quick-tt-class" class="ds-input font-display text-xs font-bold text-ds-primary" style="width:auto;min-width:140px;height:38px;padding:0 10px;">
+              ${classOptions}
+            </select>
+            <button onclick="jumpToClassTimetable(document.getElementById('quick-tt-class').value)" class="ds-btn ds-btn-outline text-xs" style="min-height:38px;">
+              <i data-lucide="calendar-days" class="w-4 h-4"></i>គ្រប់គ្រងកាលវិភាគ
+            </button>
+            <button onclick="openAddSubject()" class="ds-btn ds-btn-primary text-xs" style="min-height:38px;">
+              <i data-lucide="plus" class="w-4 h-4"></i>បន្ថែមមុខវិជ្ជា
+            </button>
+          </div>
+        </div>
+
+        <!-- Subject Cards Grid (Color-coded + Manage Schedule Button) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+          ${filtered.map(sub => {
+            const st = getSubjectStyle(sub.name);
+            return `
+              <div class="tt-subject-card flex flex-col justify-between gap-3" style="background:${st.bg}; border:1px solid ${st.border}; --tt-glow:${st.glow};">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(255,255,255,0.1); color:${st.badge};">
+                      <i data-lucide="${st.icon}" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <h4 class="font-bold text-sm truncate">${sub.name}</h4>
+                      <p class="text-[11px] text-ds-neutral mt-0.5">${sub.level} • ${sub.hours} ម៉ោង/សប្តាហ៍</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 pt-2 border-t border-white/10">
+                  <button onclick="openEditSubject('${sub.id}')" class="ds-btn ds-btn-secondary flex-1 text-[11px]" style="min-height:32px;padding:0 10px;">
+                    <i data-lucide="pencil" class="w-3 h-3"></i>កែប្រែ
+                  </button>
+                  <button onclick="navigate('timetable')" class="ds-btn ds-btn-outline flex-1 text-[11px]" style="min-height:32px;padding:0 10px;">
+                    <i data-lucide="calendar-days" class="w-3 h-3"></i>កាលវិភាគ
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('') || '<p class="text-sm text-ds-neutral col-span-full text-center py-8">មិនមានមុខវិជ្ជាក្នុងកម្រិតនេះទេ</p>'}
+        </div>
+      `;
+    }
+    function jumpToClassTimetable(code) {
+      const cls = DB.classes.find(c => c.id === `CLS-${code}`);
+      if (cls) {
+        timetableLevelFilter = cls.level;
+        timetableClassFilter = code;
+      }
+      navigate('timetable');
+    }
+    function openAddSubject() {
+      openModal('បន្ថែមមុខវិជ្ជាថ្មី', `
+        <form onsubmit="addSubject(event)" class="space-y-3">
+          <input name="name" required placeholder="ឈ្មោះមុខវិជ្ជា" class="ds-input" />
+          <select name="level" class="ds-input">
+            <option value="គ្រប់កម្រិត">គ្រប់កម្រិត</option>
+            <option value="បឋម">បឋម</option>
+            <option value="អនុវិទ្យាល័យ">អនុវិទ្យាល័យ</option>
+            <option value="វិទ្យាល័យ">វិទ្យាល័យ</option>
+            <option value="អនុ/វិទ្យាល័យ">អនុ/វិទ្យាល័យ</option>
+          </select>
+          <input name="hours" type="number" value="4" min="1" class="ds-input" placeholder="ចំនួនម៉ោង/សប្តាហ៍" />
+          <button type="submit" class="ds-btn ds-btn-primary w-full">រក្សាទុក</button>
+        </form>
+      `);
+    }
+    function openEditSubject(id) {
+      const sub = DB.subjects.find(s => s.id === id);
+      if (!sub) return;
+      openModal('កែប្រែមុខវិជ្ជា', `
+        <form onsubmit="saveEditSubject(event, '${id}')" class="space-y-3">
+          <input name="name" required value="${sub.name}" class="ds-input" />
+          <select name="level" class="ds-input">
+            ${['គ្រប់កម្រិត','បឋម','អនុវិទ្យាល័យ','វិទ្យាល័យ','អនុ/វិទ្យាល័យ'].map(lv => `<option value="${lv}" ${sub.level === lv ? 'selected' : ''}>${lv}</option>`).join('')}
+          </select>
+          <input name="hours" type="number" value="${sub.hours}" min="1" class="ds-input" />
+          <button type="submit" class="ds-btn ds-btn-primary w-full">រក្សាទុក</button>
+        </form>
+      `);
+    }
+    function saveEditSubject(e, id) {
+      e.preventDefault();
+      const sub = DB.subjects.find(s => s.id === id);
+      if (sub) {
+        Object.assign(sub, Object.fromEntries(new FormData(e.target)));
+        saveDB(`កែប្រែមុខវិជ្ជា: ${sub.name}`);
+      }
+      closeModal();
+      renderPage('subjects');
+      showToast('បានកែប្រែមុខវិជ្ជា', 'success');
+    }
+    function addSubject(e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      DB.subjects.push({ id: 'SUB-' + Date.now(), ...data });
+      saveDB(`បន្ថែមមុខវិជ្ជា: ${data.name}`);
+      closeModal();
+      renderPage('subjects');
+      showToast('បានបន្ថែមមុខវិជ្ជា', 'success');
+    }
+    function deleteSubject(id) {
+      DB.subjects = DB.subjects.filter(s => s.id !== id);
+      saveDB('បានលុបមុខវិជ្ជា');
+      renderPage('subjects');
+      showToast('បានលុបមុខវិជ្ជា', 'warning');
+    }
+
+    // --- 5. CLASSES (1A-12C Matrix with Distinct Colors & Wiggle Hover) ---
+    let classLevelFilter = 'all';
+    function setClassLevelFilter(lv) {
+      classLevelFilter = lv;
+      renderPage('classes');
+    }
+    function getGradeColorPalette(grade) {
+      const palettes = [
+        { accent: '#38BDF8', border: 'rgba(56,189,248,0.45)', bg: 'linear-gradient(135deg,rgba(56,189,248,0.18),rgba(17,33,45,0.85))', glow: 'rgba(56,189,248,0.35)' },
+        { accent: '#4ADE80', border: 'rgba(74,222,128,0.45)', bg: 'linear-gradient(135deg,rgba(74,222,128,0.18),rgba(17,33,45,0.85))', glow: 'rgba(74,222,128,0.35)' },
+        { accent: '#A78BFA', border: 'rgba(167,139,250,0.45)', bg: 'linear-gradient(135deg,rgba(167,139,250,0.18),rgba(17,33,45,0.85))', glow: 'rgba(167,139,250,0.35)' },
+        { accent: '#FBBF24', border: 'rgba(251,191,36,0.45)', bg: 'linear-gradient(135deg,rgba(251,191,36,0.18),rgba(17,33,45,0.85))', glow: 'rgba(251,191,36,0.35)' },
+        { accent: '#F472B6', border: 'rgba(244,114,182,0.45)', bg: 'linear-gradient(135deg,rgba(244,114,182,0.18),rgba(17,33,45,0.85))', glow: 'rgba(244,114,182,0.35)' },
+        { accent: '#2DD4BF', border: 'rgba(45,212,191,0.45)', bg: 'linear-gradient(135deg,rgba(45,212,191,0.18),rgba(17,33,45,0.85))', glow: 'rgba(45,212,191,0.35)' },
+        { accent: '#FB923C', border: 'rgba(251,146,60,0.45)', bg: 'linear-gradient(135deg,rgba(251,146,60,0.18),rgba(17,33,45,0.85))', glow: 'rgba(251,146,60,0.35)' },
+        { accent: '#818CF8', border: 'rgba(129,140,248,0.45)', bg: 'linear-gradient(135deg,rgba(129,140,248,0.18),rgba(17,33,45,0.85))', glow: 'rgba(129,140,248,0.35)' },
+        { accent: '#34D399', border: 'rgba(52,211,153,0.45)', bg: 'linear-gradient(135deg,rgba(52,211,153,0.18),rgba(17,33,45,0.85))', glow: 'rgba(52,211,153,0.35)' },
+        { accent: '#FB7185', border: 'rgba(251,113,133,0.45)', bg: 'linear-gradient(135deg,rgba(251,113,133,0.18),rgba(17,33,45,0.85))', glow: 'rgba(251,113,133,0.35)' },
+        { accent: '#A3E635', border: 'rgba(163,230,53,0.45)', bg: 'linear-gradient(135deg,rgba(163,230,53,0.18),rgba(17,33,45,0.85))', glow: 'rgba(163,230,53,0.35)' },
+        { accent: '#22D3EE', border: 'rgba(34,211,238,0.45)', bg: 'linear-gradient(135deg,rgba(34,211,238,0.18),rgba(17,33,45,0.85))', glow: 'rgba(34,211,238,0.35)' }
+      ];
+      return palettes[(Math.max(1, grade) - 1) % palettes.length];
+    }
+    function renderClasses() {
+      const levels = [
+        ['all', 'ទាំងអស់ (36)'],
+        ['បឋម', 'បឋម (1–6)'],
+        ['អនុវិទ្យាល័យ', 'អនុវិទ្យាល័យ (7–9)'],
+        ['វិទ្យាល័យ', 'វិទ្យាល័យ (10–12)']
+      ];
+      const grades = [];
+      for (let g = 1; g <= 12; g++) {
+        const lv = g <= 6 ? 'បឋម' : g <= 9 ? 'អនុវិទ្យាល័យ' : 'វិទ្យាល័យ';
+        if (classLevelFilter === 'all' || classLevelFilter === lv) grades.push(g);
+      }
+      return `
+        <div class="ds-card flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            ${levels.map(([val, lbl]) => `
+              <button onclick="setClassLevelFilter('${val}')" class="ds-btn text-xs ${classLevelFilter === val ? 'ds-btn-primary' : 'ds-btn-secondary'}" style="min-height:38px;padding:0 14px;">${lbl}</button>
+            `).join('')}
+          </div>
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-ds-primary/15 text-ds-primary">បង្ហាញ ${grades.length * 3} ថ្នាក់</span>
+        </div>
+
+        <div class="ds-card relative" style="padding:0;">
+          <div class="tt-progress-track"><div id="cls-progress-bar" class="tt-progress-bar"></div></div>
+          <div id="cls-scroll-container" class="tt-scroll-container p-3 sm:p-4 max-h-[68vh] overflow-y-auto space-y-5">
+            ${grades.map(g => {
+              const pal = getGradeColorPalette(g);
+              const lv = g <= 6 ? 'បឋម' : g <= 9 ? 'អនុវិទ្យាល័យ' : 'វិទ្យាល័យ';
+              const gradeClasses = DB.classes.filter(c => new RegExp(`^CLS-${g}[A-Z]$`, 'i').test(c.id));
+              return `
+                <div class="space-y-2.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold border" style="background:${pal.accent}1a;color:${pal.accent};border-color:${pal.border};">
+                      ថ្នាក់ទី ${g} (${lv})
+                    </span>
+                    <div class="flex-1 h-px bg-ds-surface/70"></div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    ${gradeClasses.map((cls, sIdx) => {
+                      const code = cls.id.replace('CLS-', '');
+                      const registered = DB.students.filter(s => String(s.grade || '').trim().toUpperCase() === code).length;
+                      return `
+                        <button type="button" onclick="openClassStudents('${cls.id}')"
+                          class="tt-subject-card cls-card-wiggle tt-reveal text-left flex flex-col justify-between gap-3 w-full cursor-pointer"
+                          style="background:${pal.bg};border:1px solid ${pal.border};--tt-glow:${pal.glow};transition-delay:${sIdx * 40}ms;">
+                          <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                              <div class="w-10 h-10 rounded-xl flex items-center justify-center font-display font-extrabold text-sm text-white shrink-0" style="background:${pal.accent}33;border:1px solid ${pal.border};color:${pal.accent};">
+                                ${code}
+                              </div>
+                              <div>
+                                <h4 class="font-bold text-sm">${cls.name}</h4>
+                                <p class="text-[11px] text-ds-neutral">បន្ទប់ ${cls.room} • ${cls.level}</p>
+                              </div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold" style="background:rgba(6,20,27,0.45);color:${pal.accent};border:1px solid ${pal.border};">
+                              ${registered}/${cls.capacity}
+                            </span>
+                          </div>
+                          <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
+                            <span class="text-ds-neutral truncate">គ្រូ៖ <b class="text-white">${cls.teacher}</b></span>
+                            <span class="font-semibold shrink-0" style="color:${pal.accent};">មើលសិស្ស →</span>
+                          </div>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function initTimetableEffects() {
+      const container = document.getElementById('tt-scroll-container');
+      const bar = document.getElementById('tt-progress-bar');
+      if (container && bar) {
+        const updateProgress = () => {
+          const maxX = container.scrollWidth - container.clientWidth;
+          const maxY = container.scrollHeight - container.clientHeight;
+          const pctX = maxX > 0 ? (container.scrollLeft / maxX) * 100 : 0;
+          const pctY = maxY > 0 ? (container.scrollTop / maxY) * 100 : 0;
+          bar.style.width = `${Math.max(pctX, pctY, 6)}%`;
+        };
+        container.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+      }
+      const cards = document.querySelectorAll('#tt-scroll-container .tt-reveal');
+      if ('IntersectionObserver' in window && cards.length) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('is-visible');
+          });
+        }, { root: container || null, threshold: 0.05 });
+        cards.forEach(c => obs.observe(c));
+      } else {
+        cards.forEach(c => c.classList.add('is-visible'));
+      }
+    }
+
+    function initClassScrollEffects() {
+      const container = document.getElementById('cls-scroll-container');
+      const bar = document.getElementById('cls-progress-bar');
+      if (container && bar) {
+        const update = () => {
+          const max = container.scrollHeight - container.clientHeight;
+          bar.style.width = `${max > 0 ? Math.max((container.scrollTop / max) * 100, 6) : 100}%`;
+        };
+        container.addEventListener('scroll', update, { passive: true });
+        update();
+      }
+      const cards = document.querySelectorAll('#cls-scroll-container .tt-reveal');
+      if ('IntersectionObserver' in window && cards.length) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('is-visible');
+          });
+        }, { root: container || null, threshold: 0.05 });
+        cards.forEach(c => obs.observe(c));
+      } else {
+        cards.forEach(c => c.classList.add('is-visible'));
+      }
+    }
+
+    function openClassStudents(clsId) {
+      const cls = DB.classes.find(c => c.id === clsId);
+      if (!cls) return;
+      const code = cls.id.replace('CLS-', '');
+      const list = DB.students.filter(s => String(s.grade || '').trim().toUpperCase() === code);
+      openModal(`${cls.name} • បញ្ជីសិស្ស (${list.length} នាក់)`, `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-ds-surface/70">
+            <span class="text-xs text-ds-neutral">បន្ទប់ ${cls.room} • គ្រូ៖ <b class="text-white">${cls.teacher}</b></span>
+            <button type="button" onclick="openAddStudent('${code}')" class="ds-btn ds-btn-primary text-xs shrink-0" style="min-height:36px;padding:0 14px;">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>+ ចុះឈ្មោះសិស្ស
+            </button>
+          </div>
+
+          <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
+            ${list.length ? list.map(s => `
+              <div onclick="openStudentProfile('${s.id}')" class="p-2.5 rounded-xl bg-ds-dark/45 border border-ds-surface/70 flex items-center justify-between cursor-pointer hover:border-ds-primary transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  ${renderStudentAvatar(s, 'w-9 h-9', 'text-xs')}
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm truncate">${s.name}</p>
+                    <p class="text-[11px] font-display text-ds-neutral">${s.id} • ${s.gender}</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-ds-success/15 text-ds-success shrink-0">${s.attendance}</span>
+              </div>
+            `).join('') : '<p class="text-sm text-ds-neutral text-center py-8">មិនទាន់មានសិស្សក្នុងថ្នាក់នេះទេ</p>'}
+          </div>
+        </div>
+      `);
+    }
+
+    function quickAddStudentToClass(e, clsId) {
+      e.preventDefault();
+      const cls = DB.classes.find(c => c.id === clsId);
+      if (!cls) return;
+      const code = cls.id.replace('CLS-', '');
+      const data = Object.fromEntries(new FormData(e.target));
+      const newName = (data.name || '').trim();
+      if (!newName) return;
+
+      DB.students.unshift({
+        id: generateStudentId(),
+        name: newName,
+        gender: data.gender || 'ប្រុស',
+        dob: '2012-01-01',
+        grade: code,
+        parent: '',
+        phone: '',
+        address: '',
+        status: 'កំពុងសិក្សា',
+        attendance: 'វត្តមាន'
+      });
+      // Auto-sync new student into exam scores list
+      if (!DB.scores.some(sc => String(sc.student || '').trim() === newName && String(sc.grade || '').toUpperCase() === code.toUpperCase())) {
+        DB.scores.push({ id: 'SC-' + Date.now(), student: newName, grade: code, khmer: 0, math: 0, physics: 0, english: 0 });
+      }
+      saveDB(`ចុះឈ្មោះសិស្សថ្មី: ${newName} (${code})`);
+      renderPage(currentPage);
+      openClassStudents(clsId);
+      showToast(`បានចុះឈ្មោះ ${newName} ចូលថ្នាក់ ${code} ជោគជ័យ!`, 'success');
+    }
+
+    function getSubjectStyle(name) {
+      const n = String(name || '');
+      if (n.includes('គណិត')) return { bg: 'linear-gradient(135deg,rgba(22,139,238,0.2),rgba(17,33,45,0.88))', border: 'rgba(22,139,238,0.45)', glow: 'rgba(22,139,238,0.35)', badge: '#38BDF8', icon: 'calculator' };
+      if (n.includes('ខ្មែរ')) return { bg: 'linear-gradient(135deg,rgba(245,158,11,0.2),rgba(17,33,45,0.88))', border: 'rgba(245,158,11,0.45)', glow: 'rgba(245,158,11,0.35)', badge: '#FBBF24', icon: 'book-open' };
+      if (n.includes('រូប') || n.includes('គីមី') || n.includes('ជីវ')) return { bg: 'linear-gradient(135deg,rgba(168,85,247,0.2),rgba(17,33,45,0.88))', border: 'rgba(168,85,247,0.45)', glow: 'rgba(168,85,247,0.35)', badge: '#C084FC', icon: 'flask-conical' };
+      if (n.includes('អង់គ្លេស')) return { bg: 'linear-gradient(135deg,rgba(34,197,94,0.2),rgba(17,33,45,0.88))', border: 'rgba(34,197,94,0.45)', glow: 'rgba(34,197,94,0.35)', badge: '#4ADE80', icon: 'languages' };
+      if (n.includes('IT') || n.includes('បច្ចេក')) return { bg: 'linear-gradient(135deg,rgba(6,182,212,0.2),rgba(17,33,45,0.88))', border: 'rgba(6,182,212,0.45)', glow: 'rgba(6,182,212,0.35)', badge: '#22D3EE', icon: 'cpu' };
+      return { bg: 'linear-gradient(135deg,rgba(236,72,153,0.18),rgba(17,33,45,0.88))', border: 'rgba(236,72,153,0.4)', glow: 'rgba(236,72,153,0.3)', badge: '#F472B6', icon: 'bookmark' };
+    }
+
+    // --- 6. TIMETABLE (3D Colorful Cards + Shift Filter) ---
+    let timetableLevelFilter = 'all';
+    let timetableClassFilter = '12A';
+    let timetableShiftFilter = 'all';
+
+    function renderTimetable() {
+      const days = ['ចន្ទ', 'អង្គារ', 'ពុធ', 'ព្រហស្បតិ៍', 'សុក្រ', 'សៅរ៍'];
+      const slots = [
+        { time: '07:30 - 09:00', shift: 'morning', subjects: ['គណិតវិទ្យា', 'ភាសាខ្មែរ', 'រូបវិទ្យា', 'ភាសាអង់គ្លេស', 'គីមីវិទ្យា', 'IT'] },
+        { time: '09:15 - 10:45', shift: 'morning', subjects: ['ភាសាខ្មែរ', 'គណិតវិទ្យា', 'ជីវវិទ្យា', 'ប្រវត្តិវិទ្យា', 'ភាសាអង់គ្លេស', 'អប់រំកាយ'] },
+        { time: '13:30 - 15:00', shift: 'afternoon', subjects: ['រូបវិទ្យា', 'IT', 'គណិតវិទ្យា', 'ភាសាខ្មែរ', 'ភូមិវិទ្យា', 'សីលធម៌'] },
+        { time: '15:15 - 16:45', shift: 'afternoon', subjects: ['ភាសាអង់គ្លេស', 'គីមីវិទ្យា', 'ភាសាខ្មែរ', 'គណិតវិទ្យា', 'រូបវិទ្យា', 'សិក្សាស្រាវជ្រាវ'] }
+      ];
+      const filteredSlots = slots.filter(s => timetableShiftFilter === 'all' || s.shift === timetableShiftFilter);
+
+      return `
+        <div class="ds-card flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            ${[['all','ទាំងអស់'],['morning','វេនព្រឹក'],['afternoon','វេនរសៀល']].map(([v, l]) => `
+              <button onclick="timetableShiftFilter='${v}';renderPage('timetable');" class="ds-btn text-xs ${timetableShiftFilter===v?'ds-btn-primary':'ds-btn-secondary'}" style="min-height:36px;padding:0 14px;">${l}</button>
+            `).join('')}
+          </div>
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-ds-primary/15 text-ds-primary font-display">ថ្នាក់ ${timetableClassFilter}</span>
+        </div>
+
+        <div class="ds-card relative" style="padding:0;">
+          <div class="tt-progress-track"><div id="tt-progress-bar" class="tt-progress-bar"></div></div>
+          <div id="tt-scroll-container" class="tt-scroll-container overflow-x-auto p-3 sm:p-4">
+            <table class="w-full min-w-[780px] border-separate" style="border-spacing: 8px;">
+              <thead>
+                <tr>
+                  <th class="tt-corner p-2.5 text-left text-xs text-ds-neutral rounded-xl bg-ds-dark/60">ម៉ោងសិក្សា</th>
+                  ${days.map(d => `<th class="tt-day-header p-2.5 text-center text-xs font-bold text-white rounded-xl bg-ds-surface/60">${d}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredSlots.map(slot => `
+                  <tr>
+                    <td class="tt-sticky-time p-3 rounded-xl text-xs font-display font-bold text-ds-primary whitespace-nowrap">${slot.time}</td>
+                    ${slot.subjects.map((sub, i) => {
+                      const st = getSubjectStyle(sub);
+                      const teacher = DB.teachers[i % DB.teachers.length]?.name || 'គ្រូបង្រៀន';
+                      return `
+                        <td class="p-0 align-top">
+                          <div class="tt-subject-card tt-reveal cursor-pointer" style="background:${st.bg};border:1px solid ${st.border};--tt-glow:${st.glow};">
+                            <div class="flex items-center gap-2 mb-1.5">
+                              <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(255,255,255,0.1);color:${st.badge};"><i data-lucide="${st.icon}" class="w-3.5 h-3.5"></i></span>
+                              <span class="font-bold text-xs truncate">${sub}</span>
+                            </div>
+                            <p class="text-[10px] text-ds-neutral truncate">បន្ទប់ ${i % 2 === 0 ? 'A101' : 'B201'} • ${teacher}</p>
+                          </div>
+                        </td>
+                      `;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 9. EXAMS & SCORES ---
+    let examClassFilter = 'all';
+    let examSearchQuery = '';
+    let examSemesterFilter = '1'; // '1' = ឆមាសទី ១, '2' = ឆមាសទី ២
+    const EXAM_SUBJECTS = [
+      { key: 'khmer', label: 'ភាសាខ្មែរ' },
+      { key: 'math', label: 'គណិតវិទ្យា' },
+      { key: 'physics', label: 'រូបវិទ្យា' },
+      { key: 'chemistry', label: 'គីមីវិទ្យា' },
+      { key: 'biology', label: 'ជីវវិទ្យា' },
+      { key: 'history', label: 'ប្រវត្តិវិទ្យា' },
+      { key: 'geography', label: 'ភូមិវិទ្យា' },
+      { key: 'civics', label: 'សីលធម៌' },
+      { key: 'english', label: 'អង់គ្លេស' },
+      { key: 'it', label: 'IT' },
+      { key: 'pe', label: 'អប់រំកាយ' }
+    ];
+
+    function getSubjectsForClass(classCode) {
+      // Sync ALL classes dynamically with DB.subjects so adding a subject in Module 4
+      // automatically adds that subject column to both Attendance and Exams & Scores.
+      const baseKeyMap = {
+        'ភាសាខ្មែរ': 'khmer',
+        'គណិតវិទ្យា': 'math',
+        'រូបវិទ្យា': 'physics',
+        'គីមីវិទ្យា': 'chemistry',
+        'ជីវវិទ្យា': 'biology',
+        'ប្រវត្តិវិទ្យា': 'history',
+        'ភូមិវិទ្យា': 'geography',
+        'សីលធម៌-ពលរដ្ឋវិជ្ជា': 'civics',
+        'សីលធម៌': 'civics',
+        'ភាសាអង់គ្លេស': 'english',
+        'អង់គ្លេស': 'english',
+        'បច្ចេកវិទ្យាព័ត៌មាន': 'it',
+        'IT': 'it',
+        'អប់រំកាយ': 'pe'
+      };
+      const source = Array.isArray(DB.subjects) && DB.subjects.length
+        ? DB.subjects
+        : EXAM_SUBJECTS.map((s, i) => ({ id: 'SUB-' + (i + 1), name: s.label }));
+      return source.map(sub => {
+        const name = String(sub.name || '').trim();
+        const key = sub.key || baseKeyMap[name] || String(sub.id || name).toLowerCase().replace(/[^a-z0-9_]/g, '_');
+        const label = name
+          .replace('សីលធម៌-ពលរដ្ឋវិជ្ជា', 'សីលធម៌')
+          .replace('ភាសាអង់គ្លេស', 'អង់គ្លេស')
+          .replace('បច្ចេកវិទ្យាព័ត៌មាន', 'IT');
+        return { key, label };
+      });
+    }
+
+    let loginAutoTimer = null;
+    let loginSlideIdx = 0;
+
+    function handleLoginCustomImages(e) {
+      const files = Array.from(e.target?.files || []);
+      if (!files.length) return;
+      const container = document.getElementById('login-slides-container');
+      const dots = document.getElementById('login-dots');
+      if (!container || !dots) return;
+
+      if (loginAutoTimer) clearInterval(loginAutoTimer);
+      container.innerHTML = '';
+      dots.innerHTML = '';
+
+      files.forEach((file, i) => {
+        const url = URL.createObjectURL(file);
+        const isVideo = file.type.startsWith('video/');
+        let media;
+        if (isVideo) {
+          media = document.createElement('video');
+          media.src = url;
+          media.autoplay = true;
+          media.muted = true;
+          media.loop = true;
+          media.playsInline = true;
+          if (i === 0) media.play().catch(() => {});
+        } else {
+          media = document.createElement('img');
+          media.src = url;
+        }
+        media.className = `login-slide${i === 0 ? ' is-active' : ''}`;
+        container.appendChild(media);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `login-dot${i === 0 ? ' is-active' : ''}`;
+        dot.onclick = () => showLoginSlide(i);
+        dots.appendChild(dot);
+      });
+
+      loginSlideIdx = 0;
+      if (files.length > 1) {
+        loginAutoTimer = setInterval(() => showLoginSlide((loginSlideIdx + 1) % files.length), 5000);
+      }
+      const hasVideo = files.some(f => f.type.startsWith('video/'));
+      showToast(hasVideo ? `បានដាក់ Video/រូបភាព ${files.length} ផ្ទាំងលើ Login!` : `បានបន្ថែមរូបភាព ${files.length} សន្លឹក!`, 'success');
+    }
+
+    function showLoginSlide(idx) {
+      const slides = document.querySelectorAll('#login-slides-container .login-slide');
+      const dots = document.querySelectorAll('#login-dots .login-dot');
+      if (!slides.length) return;
+      loginSlideIdx = idx % slides.length;
+      slides.forEach((el, i) => {
+        const active = i === loginSlideIdx;
+        el.classList.toggle('is-active', active);
+        if (el.tagName === 'VIDEO') {
+          if (active) el.play().catch(() => {});
+          else el.pause();
+        }
+      });
+      dots.forEach((el, i) => el.classList.toggle('is-active', i === loginSlideIdx));
+    }
+
+    function toggleLoginVideoSound(e) {
+      if (e) e.stopPropagation();
+      const videos = document.querySelectorAll('#login-slides-container video');
+      const icon = document.getElementById('login-sound-icon');
+      const label = document.getElementById('login-sound-label');
+      if (!videos.length) return;
+      const shouldUnmute = videos[0].muted;
+      videos.forEach(v => {
+        v.muted = !shouldUnmute;
+        if (shouldUnmute) v.play().catch(() => {});
+      });
+      if (icon) icon.setAttribute('data-lucide', shouldUnmute ? 'volume-2' : 'volume-x');
+      if (label) label.textContent = shouldUnmute ? 'បិទសំឡេង' : 'បើកសំឡេង';
+      refreshIcons();
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      if (loginAutoTimer) clearInterval(loginAutoTimer);
+      document.querySelectorAll('#login-slides-container video').forEach(v => v.pause());
+      const email = document.getElementById('login-email')?.value || 'Admin';
+      const screen = document.getElementById('login-screen');
+      if (screen) screen.classList.add('is-hidden');
+      renderSidebar();
+      renderPage(currentPage);
+      showToast(`សូមស្វាគមន៍ ${email}!`, 'success');
+    }
+
+    // --- 7. ATTENDANCE & QR ---
+    let attClassFilter = '12A';
+    let attSemesterFilter = '1';
+    let attTotalSessions = 30;
+    let selectedAttCell = null;
+
+    function getAttTotalSessions() { return attTotalSessions; }
+
+    function ensureStudentAttGrid(s) {
+      if (!s.attGrid) s.attGrid = {};
+      if (!s.attGrid[attSemesterFilter]) s.attGrid[attSemesterFilter] = {};
+      if (!Array.isArray(s.attGrid[attSemesterFilter].marks)) {
+        s.attGrid[attSemesterFilter].marks = Array(attTotalSessions).fill('');
+      }
+      if (!s.attGrid[attSemesterFilter].scores) s.attGrid[attSemesterFilter].scores = {};
+      return s.attGrid[attSemesterFilter];
+    }
+
+    function getAttCellStyle(mark) {
+      if (mark === 'V') return 'background:rgba(34,197,94,0.22);border-color:#22C55E;color:#4ADE80;';
+      if (mark === 'P') return 'background:rgba(245,158,11,0.22);border-color:#F59E0B;color:#FBBF24;';
+      if (mark === 'A') return 'background:rgba(239,68,68,0.22);border-color:#EF4444;color:#F87171;';
+      if (mark === 'L') return 'background:rgba(56,189,248,0.22);border-color:#38BDF8;color:#38BDF8;';
+      return 'background:rgba(6,20,27,0.45);border-color:#253745;color:#9BA8AB;';
+    }
+
+    function selectAttCell(studentId, idx) {
+      if (selectedAttCell) {
+        const prev = document.getElementById(`att-cell-${selectedAttCell.studentId}-${selectedAttCell.idx}`);
+        if (prev) prev.style.outline = '';
+      }
+      selectedAttCell = { studentId, idx };
+      const el = document.getElementById(`att-cell-${studentId}-${idx}`);
+      if (el) el.style.outline = '2px solid #9BA8AB';
+    }
+
+    function setAttCellMark(studentId, idx, mark) {
+      const s = DB.students.find(x => x.id === studentId);
+      if (!s) return;
+      const g = ensureStudentAttGrid(s);
+      g.marks[idx] = mark;
+      const el = document.getElementById(`att-cell-${studentId}-${idx}`);
+      if (el) {
+        el.textContent = mark === 'V' ? '✓' : mark;
+        el.setAttribute('style', getAttCellStyle(mark) + 'outline:2px solid #9BA8AB;');
+      }
+      saveDB();
+    }
+
+    function updateAttSubjectScore(studentId, subKey, val) {
+      const s = DB.students.find(x => x.id === studentId);
+      if (!s) return;
+      const g = ensureStudentAttGrid(s);
+      const num = Math.max(0, Math.min(100, Number(val) || 0));
+      g.scores[subKey] = num;
+      // Sync to DB.scores automatically
+      let sc = DB.scores.find(x => x.student === s.name && String(x.grade).toUpperCase() === String(s.grade).toUpperCase());
+      if (!sc) {
+        sc = { id: 'SC-' + Date.now(), student: s.name, grade: s.grade };
+        DB.scores.push(sc);
+      }
+      sc[subKey] = num;
+      saveDB();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (currentPage !== 'attendance' || !selectedAttCell) return;
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      const k = e.key.toUpperCase();
+      if (['V', 'P', 'A', 'L'].includes(k)) {
+        e.preventDefault();
+        setAttCellMark(selectedAttCell.studentId, selectedAttCell.idx, k);
+      } else if (e.key === 'Backspace' || e.key === 'Delete') {
+        e.preventDefault();
+        setAttCellMark(selectedAttCell.studentId, selectedAttCell.idx, '');
+      }
+    });
+
+    function renderAttendance() {
+      const subjects = getSubjectsForClass(attClassFilter);
+      const classOptions = ['all', ...new Set(DB.classes.map(c => c.id.replace('CLS-', '')))];
+      const students = DB.students.filter(s => attClassFilter === 'all' || String(s.grade).toUpperCase() === attClassFilter.toUpperCase());
+
+      return `
+        <div class="ds-card flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-sm">បញ្ជីស្រង់វត្តមាន & តារាងពិន្ទុ (ឆមាសទី ${attSemesterFilter})</h3>
+            <p class="text-[11px] text-ds-neutral">ចុចលើក្រឡាវត្តមាន រួចវាយ V, P, A, L ឬ Delete/Backspace • ពិន្ទុលោតចូល «9. ប្រឡង & ពិន្ទុ» ស្វ័យប្រវត្តិ</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select onchange="attSemesterFilter=this.value;renderPage('attendance');" class="ds-input text-xs font-bold text-ds-warning" style="width:auto;height:38px;padding:0 12px;">
+              <option value="1" ${attSemesterFilter==='1'?'selected':''}>ឆមាសទី ១</option>
+              <option value="2" ${attSemesterFilter==='2'?'selected':''}>ឆមាសទី ២</option>
+            </select>
+            <select onchange="attClassFilter=this.value;renderPage('attendance');" class="ds-input text-xs font-bold text-ds-primary font-display" style="width:auto;height:38px;padding:0 12px;">
+              ${classOptions.map(c => `<option value="${c}" ${attClassFilter===c?'selected':''}>${c==='all'?'គ្រប់ថ្នាក់':'ថ្នាក់ '+c}</option>`).join('')}
+            </select>
+            <button onclick="navigate('exams')" class="ds-btn ds-btn-outline text-xs" style="min-height:38px;">
+              <i data-lucide="award" class="w-4 h-4"></i>មើលពិន្ទុ
+            </button>
+          </div>
+        </div>
+
+        <div class="ds-card flex flex-wrap items-center gap-2 text-[11px] font-bold" style="padding:10px 14px;">
+          <span class="px-2.5 py-1 rounded-lg bg-green-500/20 text-green-400 border border-green-500/40">✓ (V) = វត្តមាន</span>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/40">P = មានច្បាប់</span>
+          <span class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400 border border-red-500/40">A = អវត្តមាន</span>
+          <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-400 border border-sky-500/40">L = មកយឺត</span>
+          <span class="px-2.5 py-1 rounded-lg bg-ds-surface text-ds-neutral">Delete = ដកវត្តមាន</span>
+        </div>
+
+        <div class="ds-card overflow-x-auto" style="padding:0;">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-ds-dark/70 text-ds-neutral border-b border-ds-surface">
+                <th class="p-2.5 text-left sticky left-0 bg-ds-secondary z-10 min-w-[140px]">ឈ្មោះសិស្ស</th>
+                <th class="p-2.5 text-center">ថ្នាក់</th>
+                ${Array.from({length: 10}, (_, i) => `<th class="p-1.5 text-center w-8 font-display">${i+1}</th>`).join('')}
+                ${subjects.map(sub => `<th class="p-2 text-center whitespace-nowrap text-ds-primary">${sub.label}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${students.length ? students.map(s => {
+                const g = ensureStudentAttGrid(s);
+                return `
+                  <tr class="border-b border-ds-surface/50 hover:bg-ds-primary/5">
+                    <td class="p-2.5 font-bold sticky left-0 bg-ds-secondary z-10 whitespace-nowrap">${s.name}</td>
+                    <td class="p-2 text-center font-display text-ds-primary">${s.grade}</td>
+                    ${Array.from({length: 10}, (_, i) => {
+                      const m = g.marks[i] || '';
+                      return `<td class="p-1 text-center"><button type="button" id="att-cell-${s.id}-${i}" onclick="selectAttCell('${s.id}',${i})" class="w-7 h-7 rounded-md border font-bold transition" style="${getAttCellStyle(m)}">${m==='V'?'✓':m}</button></td>`;
+                    }).join('')}
+                    ${subjects.map(sub => {
+                      const val = g.scores[sub.key] ?? '';
+                      return `<td class="p-1 text-center"><input type="number" min="0" max="100" value="${val}" onchange="updateAttSubjectScore('${s.id}','${sub.key}',this.value)" class="w-12 h-7 text-center rounded-md bg-ds-dark/60 border border-ds-surface text-xs font-display" placeholder="0" /></td>`;
+                    }).join('')}
+                  </tr>
+                `;
+              }).join('') : `<tr><td colspan="${12 + subjects.length}" class="p-8 text-center text-ds-neutral">មិនទាន់មានសិស្សក្នុងថ្នាក់នេះទេ</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // --- 9. EXAMS & SCORES VIEW ---
+    function getGradeLetter(avg) {
+      if (avg >= 90) return { g: 'A', cls: 'bg-green-500/20 text-green-400 border-green-500/40' };
+      if (avg >= 80) return { g: 'B', cls: 'bg-sky-500/20 text-sky-400 border-sky-500/40' };
+      if (avg >= 70) return { g: 'C', cls: 'bg-indigo-500/20 text-indigo-400 border-indigo-500/40' };
+      if (avg >= 60) return { g: 'D', cls: 'bg-amber-500/20 text-amber-400 border-amber-500/40' };
+      if (avg >= 50) return { g: 'E', cls: 'bg-orange-500/20 text-orange-400 border-orange-500/40' };
+      return { g: 'F', cls: 'bg-red-500/20 text-red-400 border-red-500/40' };
+    }
+
+    function renderExams() {
+      const subjects = getSubjectsForClass(examClassFilter);
+      const classOptions = ['all', ...new Set(DB.classes.map(c => c.id.replace('CLS-', '')))];
+      const rows = DB.students
+        .filter(s => examClassFilter === 'all' || String(s.grade).toUpperCase() === examClassFilter.toUpperCase())
+        .map(s => {
+          const sc = DB.scores.find(x => x.student === s.name && String(x.grade).toUpperCase() === String(s.grade).toUpperCase()) || {};
+          const total = subjects.reduce((sum, sub) => sum + (Number(sc[sub.key]) || 0), 0);
+          const avg = subjects.length ? (total / subjects.length) : 0;
+          return { s, sc, total, avg, grade: getGradeLetter(avg) };
+        })
+        .sort((a, b) => b.avg - a.avg);
+
+      return `
+        <div class="ds-card flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-sm">តារាងពិន្ទុ & និទ្ទេស (ឆមាសទី ${examSemesterFilter})</h3>
+            <p class="text-[11px] text-ds-neutral">ទិន្នន័យ Read-only • បញ្ចូលពិន្ទុនៅផ្ទាំង «7. វត្តមាន & QR» ដើម្បីឱ្យលោតចូលទីនេះស្វ័យប្រវត្តិ</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select onchange="examSemesterFilter=this.value;renderPage('exams');" class="ds-input text-xs font-bold text-ds-warning" style="width:auto;height:38px;padding:0 12px;">
+              <option value="1" ${examSemesterFilter==='1'?'selected':''}>ឆមាសទី ១</option>
+              <option value="2" ${examSemesterFilter==='2'?'selected':''}>ឆមាសទី ២</option>
+            </select>
+            <select onchange="examClassFilter=this.value;renderPage('exams');" class="ds-input text-xs font-bold text-ds-primary font-display" style="width:auto;height:38px;padding:0 12px;">
+              ${classOptions.map(c => `<option value="${c}" ${examClassFilter===c?'selected':''}>${c==='all'?'គ្រប់ថ្នាក់':'ថ្នាក់ '+c}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="ds-card overflow-x-auto" style="padding:0;">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-ds-dark/70 text-ds-neutral border-b border-ds-surface">
+                <th class="p-2.5 text-center">ចំណាត់</th>
+                <th class="p-2.5 text-left">ឈ្មោះសិស្ស</th>
+                <th class="p-2.5 text-center">ថ្នាក់</th>
+                ${subjects.map(sub => `<th class="p-2 text-center whitespace-nowrap">${sub.label}</th>`).join('')}
+                <th class="p-2.5 text-center text-ds-warning">ពិន្ទុសរុប</th>
+                <th class="p-2.5 text-center text-ds-primary">មធ្យមភាគ</th>
+                <th class="p-2.5 text-center">និទ្ទេស</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.length ? rows.map((r, idx) => `
+                <tr class="border-b border-ds-surface/50 hover:bg-ds-primary/5">
+                  <td class="p-2.5 text-center font-display font-bold">${idx + 1}</td>
+                  <td class="p-2.5 font-bold whitespace-nowrap">${r.s.name}</td>
+                  <td class="p-2.5 text-center font-display"><span class="px-2 py-0.5 rounded-full bg-ds-surface/80">${r.s.grade}</span></td>
+                  ${subjects.map(sub => `<td class="p-2 text-center font-display">${Number(r.sc[sub.key]) || 0}</td>`).join('')}
+                  <td class="p-2.5 text-center font-display font-bold text-ds-warning">${r.total.toFixed(0)}</td>
+                  <td class="p-2.5 text-center font-display font-bold text-ds-primary">${r.avg.toFixed(1)}</td>
+                  <td class="p-2.5 text-center"><span class="px-2.5 py-0.5 rounded-lg border font-bold ${r.grade.cls}">${r.grade.g}</span></td>
+                </tr>
+              `).join('') : `<tr><td colspan="${6 + subjects.length}" class="p-8 text-center text-ds-neutral">មិនមានទិន្នន័យពិន្ទុទេ</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // --- REMAINING MODULE VIEWS ---
+    function renderHomework() {
+      return `<div class="ds-card space-y-3"><h3 class="font-bold text-sm">កិច្ចការផ្ទះ</h3>${DB.homework.map(h => `<div class="p-3 rounded-xl bg-ds-dark/45 border border-ds-surface flex justify-between items-center text-xs"><div><b>${h.title}</b><p class="text-ds-neutral">${h.subject} • ថ្នាក់ ${h.grade} • ផុតកំណត់ ${h.due}</p></div><span class="px-2.5 py-1 rounded-full bg-ds-primary/15 text-ds-primary">${h.status}</span></div>`).join('')}</div>`;
+    }
+    function renderPromotion() {
+      return `<div class="ds-card text-sm text-ds-neutral">មុខងារឡើងថ្នាក់ & បញ្ចប់ការសិក្សា សម្រាប់ឆ្នាំសិក្សា ${DB.school.academicYear}</div>`;
+    }
+    function renderFinance() {
+      return `<div class="ds-card space-y-3"><h3 class="font-bold text-sm">ហិរញ្ញវត្ថុ & វិក្កយបត្រ</h3>${DB.finance.map(f => `<div class="p-3 rounded-xl bg-ds-dark/45 border border-ds-surface flex justify-between items-center text-xs"><div><b>${f.student}</b><p class="text-ds-neutral">${f.type} • ${f.date}</p></div><div class="text-right"><b class="text-ds-warning font-display">$${f.amount}</b><p class="${f.status==='បានបង់'?'text-ds-success':'text-ds-error'}">${f.status}</p></div></div>`).join('')}</div>`;
+    }
+    function renderHR() {
+      return `<div class="ds-card space-y-3"><h3 class="font-bold text-sm">បុគ្គលិក (HR)</h3>${DB.hr.map(e => `<div class="p-3 rounded-xl bg-ds-dark/45 border border-ds-surface flex justify-between items-center text-xs"><div><b>${e.name}</b><p class="text-ds-neutral">${e.role} • ${e.dept}</p></div><span class="text-ds-success font-display font-bold">$${e.salary}</span></div>`).join('')}</div>`;
+    }
+    let librarySearchQuery = '';
+    let libraryStatusFilter = 'all';
+
+    function getBookCoverStyle(cat) {
+      const c = String(cat || '');
+      if (c.includes('វិទ្យាសាស្ត្រ') || c.includes('គណិត')) return { bg: 'linear-gradient(145deg,#0EA5E9,#1D4ED8)', icon: 'atom', badge: '#38BDF8' };
+      if (c.includes('ខ្មែរ') || c.includes('អក្សរ')) return { bg: 'linear-gradient(145deg,#F59E0B,#B45309)', icon: 'book-open', badge: '#FBBF24' };
+      if (c.includes('បច្ចេក') || c.includes('IT')) return { bg: 'linear-gradient(145deg,#8B5CF6,#4C1D95)', icon: 'cpu', badge: '#C084FC' };
+      if (c.includes('អង់គ្លេស') || c.includes('ភាសា')) return { bg: 'linear-gradient(145deg,#10B981,#047857)', icon: 'languages', badge: '#34D399' };
+      return { bg: 'linear-gradient(145deg,#EC4899,#9D174D)', icon: 'book-marked', badge: '#F472B6' };
+    }
+
+    function openAddBookModal() {
+      openModal('បន្ថែមសៀវភៅថ្មី', `
+        <form onsubmit="addBook(event)" class="space-y-3">
+          <div>
+            <label class="text-xs text-ds-neutral block mb-1">ចំណងជើងសៀវភៅ</label>
+            <input name="title" required placeholder="ឧ. រូបវិទ្យាថ្នាក់ទី ១២" class="ds-input" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-ds-neutral block mb-1">ប្រភេទ</label>
+              <select name="category" class="ds-input">
+                <option value="វិទ្យាសាស្ត្រ">វិទ្យាសាស្ត្រ</option>
+                <option value="ភាសាខ្មែរ">ភាសាខ្មែរ</option>
+                <option value="បច្ចេកវិទ្យា">បច្ចេកវិទ្យា</option>
+                <option value="ភាសាអង់គ្លេស">ភាសាអង់គ្លេស</option>
+                <option value="ទូទៅ">ទូទៅ</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-ds-neutral block mb-1">លេខ ISBN</label>
+              <input name="isbn" placeholder="978-999-XX" class="ds-input font-display" />
+            </div>
+          </div>
+          <div>
+            <label class="text-xs text-ds-neutral block mb-1">ភ្ជាប់ File PDF / TXT (ស្រេចចិត្ត)</label>
+            <input name="file" type="file" accept=".pdf,.txt" class="ds-input py-2 text-xs" />
+          </div>
+          <button type="submit" class="ds-btn ds-btn-primary w-full"><i data-lucide="plus" class="w-4 h-4"></i>រក្សាទុកសៀវភៅ</button>
+        </form>
+      `);
+    }
+
+    function addBook(e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form));
+      const file = form.file?.files?.[0];
+      const pushBook = (fileData = '', fileName = '', fileType = '') => {
+        DB.books.unshift({
+          id: 'BK-' + Date.now(),
+          title: (data.title || '').trim(),
+          category: data.category || 'ទូទៅ',
+          isbn: (data.isbn || '').trim() || '978-000-00',
+          status: 'ទំនេរ',
+          borrower: '-',
+          fileData,
+          fileName,
+          fileType
+        });
+        saveDB(`បន្ថែមសៀវភៅ: ${data.title}`);
+        closeModal();
+        renderPage('library');
+        showToast('បានបន្ថែមសៀវភៅថ្មី!', 'success');
+      };
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = ev => pushBook(ev.target.result, file.name, file.type);
+        reader.readAsDataURL(file);
+      } else {
+        pushBook();
+      }
+    }
+
+    function toggleBorrowBook(id) {
+      const b = DB.books.find(x => x.id === id);
+      if (!b) return;
+      if (b.status === 'ទំនេរ') {
+        openModal(`ខ្ចីសៀវភៅ • ${b.title}`, `
+          <form onsubmit="confirmBorrowBook(event, '${b.id}')" class="space-y-3">
+            <div>
+              <label class="text-xs text-ds-neutral block mb-1">ឈ្មោះអ្នកខ្ចី (សិស្ស ឬគ្រូ)</label>
+              <input name="borrower" required placeholder="វាយឈ្មោះអ្នកខ្ចី..." class="ds-input" />
+            </div>
+            <button type="submit" class="ds-btn ds-btn-primary w-full">បញ្ជាក់ការខ្ចី</button>
+          </form>
+        `);
+      } else {
+        b.status = 'ទំនេរ';
+        b.borrower = '-';
+        saveDB(`សងសៀវភៅ: ${b.title}`);
+        renderPage('library');
+        showToast('បានសងសៀវភៅរួចរាល់!', 'success');
+      }
+    }
+
+    function confirmBorrowBook(e, id) {
+      e.preventDefault();
+      const b = DB.books.find(x => x.id === id);
+      if (!b) return;
+      const borrower = (new FormData(e.target).get('borrower') || '').trim();
+      b.status = 'បានខ្ចី';
+      b.borrower = borrower || 'សិស្ស';
+      saveDB(`ខ្ចីសៀវភៅ: ${b.title} ដោយ ${b.borrower}`);
+      closeModal();
+      renderPage('library');
+      showToast(`បានកត់ត្រាការខ្ចីដោយ ${b.borrower}`, 'info');
+    }
+
+    function deleteBook(id) {
+      DB.books = DB.books.filter(x => x.id !== id);
+      saveDB('បានលុបសៀវភៅ');
+      renderPage('library');
+      showToast('បានលុបសៀវភៅ', 'warning');
+    }
+
+    function renderLibrary() {
+      const total = DB.books.length;
+      const available = DB.books.filter(b => b.status === 'ទំនេរ').length;
+      const borrowed = total - available;
+      const q = librarySearchQuery.trim().toLowerCase();
+      const filtered = DB.books.filter(b => {
+        const matchQ = !q || (b.title || '').toLowerCase().includes(q) || (b.category || '').toLowerCase().includes(q) || (b.isbn || '').toLowerCase().includes(q);
+        const matchS = libraryStatusFilter === 'all' || b.status === libraryStatusFilter;
+        return matchQ && matchS;
+      });
+
+      return `
+        <!-- Library Stats -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="ds-card flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs text-ds-neutral">សៀវភៅសរុប</p>
+              <h3 class="text-2xl font-bold font-display mt-0.5">${total}</h3>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-ds-primary/15 text-ds-primary flex items-center justify-center"><i data-lucide="library" class="w-5 h-5"></i></div>
+          </div>
+          <div class="ds-card flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs text-ds-neutral">សៀវភៅទំនេរ</p>
+              <h3 class="text-2xl font-bold font-display mt-0.5 text-ds-success">${available}</h3>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-ds-success/15 text-ds-success flex items-center justify-center"><i data-lucide="book-check" class="w-5 h-5"></i></div>
+          </div>
+          <div class="ds-card flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs text-ds-neutral">សៀវភៅបានខ្ចី</p>
+              <h3 class="text-2xl font-bold font-display mt-0.5 text-ds-warning">${borrowed}</h3>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-ds-warning/15 text-ds-warning flex items-center justify-center"><i data-lucide="book-up" class="w-5 h-5"></i></div>
+          </div>
+        </div>
+
+        <!-- Search, Filter & Add -->
+        <div class="ds-card flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+            <div class="relative flex-1 min-w-[180px] max-w-xs">
+              <i data-lucide="search" class="w-4 h-4 text-ds-neutral absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" value="${librarySearchQuery}" oninput="librarySearchQuery=this.value;renderPage('library');" placeholder="ស្វែងរកសៀវភៅ, ប្រភេទ, ISBN..." class="ds-input pl-10" style="height:38px;" />
+            </div>
+            ${[['all','ទាំងអស់'],['ទំនេរ','ទំនេរ'],['បានខ្ចី','បានខ្ចី']].map(([v, l]) => `
+              <button onclick="libraryStatusFilter='${v}';renderPage('library');" class="ds-btn text-xs ${libraryStatusFilter===v?'ds-btn-primary':'ds-btn-secondary'}" style="min-height:38px;padding:0 12px;">${l}</button>
+            `).join('')}
+          </div>
+          <button onclick="openAddBookModal()" class="ds-btn ds-btn-primary text-xs" style="min-height:38px;">
+            <i data-lucide="plus" class="w-4 h-4"></i>បន្ថែមសៀវភៅ
+          </button>
+        </div>
+
+        <!-- Attractive 3D Book Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          ${filtered.length ? filtered.map((b, idx) => {
+            const st = getBookCoverStyle(b.category);
+            const isFree = b.status === 'ទំនេរ';
+            return `
+              <div class="ds-card group flex gap-3.5 items-stretch transition-all duration-300 hover:-translate-y-1" style="padding:14px;animation-delay:${idx * 50}ms;">
+                <!-- 3D Book Spine Cover -->
+                <div class="relative w-20 sm:w-24 rounded-xl shrink-0 flex flex-col items-center justify-center p-2 text-white shadow-lg overflow-hidden transition-transform duration-300 group-hover:scale-105" style="background:${st.bg};">
+                  <div class="absolute left-0 top-0 bottom-0 w-2 bg-black/25"></div>
+                  <i data-lucide="${st.icon}" class="w-7 h-7 mb-1.5 drop-shadow"></i>
+                  <span class="text-[9px] font-display font-bold text-center leading-tight opacity-90">${b.isbn}</span>
+                </div>
+
+                <!-- Book Details -->
+                <div class="flex-1 min-w-0 flex flex-col justify-between gap-2">
+                  <div class="relative pr-7">
+                    <button type="button" onclick="deleteBook('${b.id}')" title="លុប" class="absolute -top-0.5 -right-0.5 w-6 h-6 rounded-full bg-ds-dark/60 hover:bg-red-500/90 text-ds-neutral hover:text-white flex items-center justify-center transition-colors">
+                      <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <h4 class="font-bold text-sm leading-snug truncate">${b.title}</h4>
+                    <p class="text-[11px] text-ds-neutral mt-0.5">${b.category}</p>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isFree ? 'bg-green-500/20 text-green-400 border border-green-500/40' : 'bg-amber-500/20 text-amber-400 border border-amber-500/40'}">${b.status}</span>
+                      ${!isFree && b.borrower && b.borrower !== '-' ? `<span class="text-[10px] text-ds-neutral truncate">អ្នកខ្ចី៖ <b class="text-white">${b.borrower}</b></span>` : ''}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 pt-2 border-t border-ds-surface/60">
+                    ${b.fileData || b.fileUrl ? `
+                      <button onclick="openBookReader('${b.id}')" class="ds-btn ds-btn-outline flex-1 text-[11px]" style="min-height:32px;padding:0 10px;">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5"></i>អាន
+                      </button>
+                    ` : ''}
+                    <button onclick="toggleBorrowBook('${b.id}')" class="ds-btn ${isFree ? 'ds-btn-primary' : 'ds-btn-secondary'} flex-1 text-[11px]" style="min-height:32px;padding:0 10px;">
+                      <i data-lucide="${isFree ? 'arrow-up-right' : 'rotate-ccw'}" class="w-3.5 h-3.5"></i>${isFree ? 'ខ្ចី' : 'សងវិញ'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('') : '<div class="ds-card col-span-full text-center py-10 text-sm text-ds-neutral">រកមិនឃើញសៀវភៅទេ</div>'}
+        </div>
+      `;
+    }
+    function renderNotifications() {
+      return `<div class="ds-card space-y-3"><h3 class="font-bold text-sm">សេចក្តីជូនដំណឹង</h3>${DB.notifications.map(n => `<div class="p-3 rounded-xl bg-ds-dark/45 border border-ds-surface flex justify-between items-center text-xs"><div><b>${n.title}</b><p class="text-ds-neutral">${n.type} • ${n.date}</p></div></div>`).join('')}</div>`;
+    }
+    function renderDocuments() {
+      return `<div class="ds-card text-sm text-ds-neutral">បណ្ណសារឯកសារសាលារៀន</div>`;
+    }
+    function renderHealth() {
+      return `<div class="ds-card space-y-3"><h3 class="font-bold text-sm">សុខភាព & សុវត្ថិភាព</h3>${DB.health.map(h => `<div class="p-3 rounded-xl bg-ds-dark/45 border border-ds-surface text-xs"><b>${h.student}</b><p class="text-ds-neutral">អាឡែស៊ី៖ ${h.allergy} • ទំនាក់ទំនងបន្ទាន់៖ ${h.emergency}</p></div>`).join('')}</div>`;
+    }
+    let eventPosterDraft = '';
+
+    function handleEventPosterUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        eventPosterDraft = ev.target.result;
+        const prev = document.getElementById('event-poster-preview');
+        if (prev) {
+          prev.src = eventPosterDraft;
+          prev.classList.remove('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openAddEventModal() {
+      eventPosterDraft = '';
+      openModal('បន្ថែមសកម្មភាព & Poster ថ្មី', `
+        <form onsubmit="addEventPost(event)" class="space-y-3">
+          <div>
+            <label class="text-xs text-ds-neutral block mb-1">ចំណងជើងព្រឹត្តិការណ៍</label>
+            <input name="title" required placeholder="ឧ. ការប្រកួតកីឡាបាល់ទាត់..." class="ds-input" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-ds-neutral block mb-1">ប្រភេទ</label>
+              <select name="type" class="ds-input">
+                <option value="កីឡា">កីឡា</option>
+                <option value="កិច្ចប្រជុំ">កិច្ចប្រជុំ</option>
+                <option value="កម្មវិធីសិក្សា">កម្មវិធីសិក្សា</option>
+                <option value="បុណ្យជាតិ">បុណ្យជាតិ</option>
+                <option value="ផ្សេងៗ">ផ្សេងៗ</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-ds-neutral block mb-1">កាលបរិច្ឆេទ</label>
+              <input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}" class="ds-input font-display" />
+            </div>
+          </div>
+          <div>
+            <label class="text-xs text-ds-neutral block mb-1">ទីកន្លែង</label>
+            <input name="place" placeholder="ឧ. ទីលានសាលា / សាលប្រជុំធំ" class="ds-input" />
+          </div>
+          <div>
+            <label class="text-xs text-ds-neutral block mb-1">រូបភាព Poster</label>
+            <label class="ds-btn ds-btn-secondary w-full cursor-pointer text-xs" style="min-height:42px;">
+              <i data-lucide="image-plus" class="w-4 h-4 text-ds-primary"></i>ជ្រើសរើសរូបភាព Poster
+              <input type="file" accept="image/*" class="hidden" onchange="handleEventPosterUpload(event)" />
+            </label>
+            <img id="event-poster-preview" class="hidden mt-2 w-full h-40 object-cover rounded-xl border border-ds-surface" alt="Poster preview" />
+          </div>
+          <div>
+            <label class="text-xs text-ds-neutral block mb-1">ខ្លឹមសារ / ការពិពណ៌នាខាងក្រោម</label>
+            <textarea name="description" rows="3" placeholder="សរសេរខ្លឹមសារលម្អិតអំពីសកម្មភាព ឬព្រឹត្តិការណ៍..." class="ds-input py-2.5" style="height:auto;min-height:84px;"></textarea>
+          </div>
+          <button type="submit" class="ds-btn ds-btn-primary w-full"><i data-lucide="plus" class="w-4 h-4"></i>បង្ហោះព្រឹត្តិការណ៍</button>
+        </form>
+      `);
+    }
+
+    function addEventPost(e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      DB.events.unshift({
+        id: 'EV-' + Date.now(),
+        title: (data.title || '').trim(),
+        type: data.type || 'ផ្សេងៗ',
+        date: data.date || '',
+        place: (data.place || '').trim() || 'សាលារៀន',
+        description: (data.description || '').trim(),
+        poster: eventPosterDraft || ''
+      });
+      eventPosterDraft = '';
+      saveDB(`បានបន្ថែមព្រឹត្តិការណ៍: ${data.title}`);
+      closeModal();
+      renderPage('events');
+      showToast('បានបង្ហោះ Poster ព្រឹត្តិការណ៍ជោគជ័យ!', 'success');
+    }
+
+    function updateEventPoster(e, id) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const item = DB.events.find(x => x.id === id);
+        if (item) {
+          item.poster = ev.target.result;
+          saveDB(`បានដូរ Poster ព្រឹត្តិការណ៍: ${item.title}`);
+          renderPage('events');
+          showToast('បានអាប់ដេតរូបភាព Poster!', 'success');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function deleteEventPost(id) {
+      DB.events = DB.events.filter(x => x.id !== id);
+      saveDB('បានលុបព្រឹត្តិការណ៍');
+      renderPage('events');
+      showToast('បានលុបព្រឹត្តិការណ៍', 'warning');
+    }
+
+    function openEditEventModal(id) {
+      const ev = DB.events.find(x => x.id === id);
+      if (!ev) return;
+      eventPosterDraft = ev.poster || '';
+      openModal('កែប្រែ Poster & ខ្លឹមសារ', `
+        <form onsubmit="saveEditEventPost(event, '${ev.id}')" class="space-y-3">
+          <div>
+            <label class="text-xs text-ds-neutral block mb-1">ចំណងជើងព្រឹត្តិការណ៍</label>
+            <input name="title" required value="${(ev.title || '').replace(/"/g, '&quot;')}" class="ds-input" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-ds-neutral block mb-1">ប្រភេទ</label>
+              <select name="type" class="ds-input">
+                ${['កីឡា','កិច្ចប្រជុំ','កម្មវិធីសិក្សា','បុណ្យជាតិ','ផ្សេងៗ'].map(t => `<option value="${t}" ${ev.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-ds-neutral block mb-1">កាលបរិច្ឆេទ</label>
+              <input name="date" type="date" required value="${ev.date || ''}" class="ds-input font-display" />
+            </div>
+          </div>
+          <div>
+            <label class="text-xs text-ds-neutral block mb-1">ទីកន្លែង</label>
+            <input name="place" value="${(ev.place || '').replace(/"/g, '&quot;')}" class="ds-input" />
+          </div>
+          <div>
+            <label class="text-xs text-ds-neutral block mb-1">រូបភាព Poster</label>
+            <label class="ds-btn ds-btn-secondary w-full cursor-pointer text-xs" style="min-height:42px;">
+              <i data-lucide="image-plus" class="w-4 h-4 text-ds-primary"></i>ដូររូបភាព Poster
+              <input type="file" accept="image/*" class="hidden" onchange="handleEventPosterUpload(event)" />
+            </label>
+            <img id="event-poster-preview" src="${ev.poster || ''}" class="${ev.poster ? '' : 'hidden'} mt-2 w-full h-40 object-cover rounded-xl border border-ds-surface" alt="Poster preview" />
+          </div>
+          <div>
+            <label class="text-xs text-ds-neutral block mb-1">ខ្លឹមសារ / ការពិពណ៌នាខាងក្រោម</label>
+            <textarea name="description" rows="4" placeholder="សរសេរខ្លឹមសារលម្អិត..." class="ds-input py-2.5" style="height:auto;min-height:96px;">${ev.description || ''}</textarea>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="ds-btn ds-btn-secondary flex-1">បិទ</button>
+            <button type="submit" class="ds-btn ds-btn-primary flex-1"><i data-lucide="save" class="w-4 h-4"></i>រក្សាទុក</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveEditEventPost(e, id) {
+      e.preventDefault();
+      const ev = DB.events.find(x => x.id === id);
+      if (!ev) return;
+      const data = Object.fromEntries(new FormData(e.target));
+      ev.title = (data.title || '').trim();
+      ev.type = data.type || 'ផ្សេងៗ';
+      ev.date = data.date || '';
+      ev.place = (data.place || '').trim() || 'សាលារៀន';
+      ev.description = (data.description || '').trim();
+      if (eventPosterDraft) ev.poster = eventPosterDraft;
+      eventPosterDraft = '';
+      saveDB(`បានកែប្រែខ្លឹមសារព្រឹត្តិការណ៍: ${ev.title}`);
+      closeModal();
+      renderPage('events');
+      showToast('បានរក្សាទុកការកែប្រែខ្លឹមសារ!', 'success');
+    }
+
+    function renderEvents() {
+      return `
+        <div class="ds-card flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-sm">សកម្មភាព & ព្រឹត្តិការណ៍</h3>
+            <p class="text-[11px] text-ds-neutral">បង្ហោះ Poster និងខ្លឹមសារព័ត៌មានសកម្មភាពសាលារៀន</p>
+          </div>
+          <button onclick="openAddEventModal()" class="ds-btn ds-btn-primary text-xs" style="min-height:38px;">
+            <i data-lucide="image-plus" class="w-4 h-4"></i>បន្ថែម Poster & ខ្លឹមសារ
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          ${DB.events.length ? DB.events.map((ev, idx) => `
+            <article class="ds-card group flex flex-col justify-between gap-3 transition-all duration-300 hover:-translate-y-1.5" style="padding:12px;animation-delay:${idx * 60}ms;">
+              <div class="space-y-3">
+                <div class="relative w-full h-48 rounded-2xl overflow-hidden border border-ds-surface bg-gradient-to-br from-[#168BEE]/20 via-[#11212D] to-[#A855F7]/20 flex items-center justify-center">
+                  ${ev.poster
+                    ? `<img src="${ev.poster}" alt="${ev.title}" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />`
+                    : `<div class="text-center p-4 transition-transform duration-500 group-hover:scale-105">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-ds-primary/20 text-ds-primary flex items-center justify-center mb-2">
+                          <i data-lucide="party-popper" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-xs text-ds-neutral">មិនទាន់មានរូបភាព Poster</p>
+                      </div>`
+                  }
+                  <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/55 backdrop-blur-md text-white border border-white/15">${ev.type}</span>
+                  <button type="button" onclick="deleteEventPost('${ev.id}')" title="លុប" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/60 hover:bg-red-500/90 backdrop-blur-md text-white border border-white/20 flex items-center justify-center transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                  </button>
+                  <label class="absolute bottom-2.5 right-2.5 px-2.5 py-1.5 rounded-xl text-[10px] font-bold bg-black/60 hover:bg-ds-primary/90 backdrop-blur-md text-white border border-white/15 cursor-pointer flex items-center gap-1 transition-colors">
+                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>ដូរ Poster
+                    <input type="file" accept="image/*" class="hidden" onchange="updateEventPoster(event, '${ev.id}')" />
+                  </label>
+                </div>
+
+                <div class="space-y-1.5 px-1">
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="font-bold text-sm leading-snug">${ev.title}</h4>
+                    <span class="font-display text-[11px] font-semibold text-ds-primary shrink-0">${ev.date}</span>
+                  </div>
+                  <p class="text-[11px] text-ds-neutral flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-ds-warning shrink-0"></i>${ev.place || 'សាលារៀន'}
+                  </p>
+                  ${ev.description ? `<p class="text-xs text-ds-light/90 leading-relaxed pt-1 border-t border-ds-surface/60">${ev.description}</p>` : ''}
+                </div>
+              </div>
+              <div class="flex items-center justify-end gap-2 pt-1 px-1">
+                <button onclick="openEditEventModal('${ev.id}')" class="ds-btn ds-btn-secondary text-[11px]" style="min-height:32px;padding:0 12px;">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5 text-ds-primary"></i>កែខ្លឹមសារ
+                </button>
+              </div>
+            </article>
+          `).join('') : '<div class="ds-card col-span-full text-center py-10 text-sm text-ds-neutral">មិនទាន់មានសកម្មភាព ឬ Poster ទេ</div>'}
+        </div>
+      `;
+    }
+    function renderReports() {
+      return `<div class="ds-card space-y-3"><h3 class="font-bold text-sm">របាយការណ៍ & ស្ថិតិ</h3><div class="h-64"><canvas id="reportChart"></canvas></div></div>`;
+    }
+    function initReportChart() {
+      const c = document.getElementById('reportChart')?.getContext('2d');
+      if (c && window.Chart) {
+        activeCharts.push(new Chart(c, {
+          type: 'doughnut',
+          data: { labels: ['សិស្ស', 'គ្រូ', 'ថ្នាក់'], datasets: [{ data: [DB.students.length, DB.teachers.length, DB.classes.length], backgroundColor: ['#168BEE', '#A855F7', '#22C55E'] }] },
+          options: { responsive: true, maintainAspectRatio: false }
+        }));
+      }
+    }
+    function renderSettings() {
+      return `<div class="ds-card space-y-3"><h3 class="font-bold text-sm">សុវត្ថិភាព & ការកំណត់</h3><button onclick="downloadBackupJSON()" class="ds-btn ds-btn-primary text-xs"><i data-lucide="download" class="w-4 h-4"></i>ទាញយក Backup JSON</button></div>`;
+    }
+
+    // --- INITIALIZE APP ON LOAD ---
+    renderSidebar();
+    renderPage(currentPage);
+    // Ensure login background video auto-plays immediately on first visit
+    window.addEventListener('DOMContentLoaded', () => {
+      const loginVid = document.getElementById('login-default-video');
+      if (loginVid) {
+        loginVid.muted = true;
+        loginVid.play().catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
