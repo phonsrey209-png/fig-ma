@@ -1,0 +1,725 @@
+{
+  "school": {
+    "name": "សាលារៀនទំនើប 3D",
+    "englishName": "3D Modern Blue School",
+    "academicYear": "2026-2027",
+    "semester": "ឆមាសទី ១",
+    "shift": "វេនព្រឹក & រសៀល",
+    "address": "រាជធានីភ្នំពេញ ប្រទេសកម្ពុជា",
+    "phone": "012 345 678",
+    "email": "info@blueschool.edu.kh",
+    "twoFactor": true,
+    "lang": "km"
+  },
+  "students": [
+    {
+      "id": "STU-2026-001",
+      "name": "សុខ ចាន់ដារ៉ា",
+      "gender": "ប្រុស",
+      "dob": "2009-04-12",
+      "grade": "12A",
+      "parent": "សុខ វិបុល",
+      "phone": "012 889 111",
+      "address": "ទួលគោក ភ្នំពេញ",
+      "status": "កំពុងសិក្សា",
+      "attendance": "វត្តមាន"
+    },
+    {
+      "id": "STU-2026-002",
+      "name": "គឹម ស្រីពេជ្រ",
+      "gender": "ស្រី",
+      "dob": "2010-08-25",
+      "grade": "11B",
+      "parent": "គឹម សុភាព",
+      "phone": "098 221 445",
+      "address": "ចំការមន ភ្នំពេញ",
+      "status": "កំពុងសិក្សា",
+      "attendance": "វត្តមាន"
+    },
+    {
+      "id": "STU-2026-003",
+      "name": "ចាន់ វិចិត្រ",
+      "gender": "ប្រុស",
+      "dob": "2012-01-19",
+      "grade": "9A",
+      "parent": "ចាន់ ដារី",
+      "phone": "017 552 900",
+      "address": "ក្រុងសៀមរាប",
+      "status": "កំពុងសិក្សា",
+      "attendance": "មកយឺត"
+    },
+    {
+      "id": "STU-2026-004",
+      "name": "ម៉ៅ រតនា",
+      "gender": "ស្រី",
+      "dob": "2015-05-03",
+      "grade": "6A",
+      "parent": "ម៉ៅ ហេង",
+      "phone": "092 334 778",
+      "address": "ក្រុងបាត់ដំបង",
+      "status": "ផ្ទេរសាលា",
+      "attendance": "សុំច្បាប់"
+    },
+    {
+      "id": "STU-2026-005",
+      "name": "លី វិសាល",
+      "gender": "ប្រុស",
+      "dob": "2009-11-14",
+      "grade": "12A",
+      "parent": "លី ម៉េង",
+      "phone": "089 112 667",
+      "address": "សែនសុខ ភ្នំពេញ",
+      "status": "កំពុងសិក្សា",
+      "attendance": "អវត្តមាន"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "TCH-001",
+      "name": "លោក សុខ ដារ៉ា",
+      "qualification": "អនុបណ្ឌិតគណិត",
+      "subject": "គណិតវិទ្យា",
+      "classAssigned": "12A, 11B",
+      "salary": 650,
+      "phone": "012 345 678",
+      "rating": "ល្អប្រសើរ"
+    },
+    {
+      "id": "TCH-002",
+      "name": "កញ្ញា លី ស្រីនាង",
+      "qualification": "បរិញ្ញាបត្រអង់គ្លេស",
+      "subject": "ភាសាអង់គ្លេស",
+      "classAssigned": "10A, 9A",
+      "salary": 520,
+      "phone": "098 221 334",
+      "rating": "ល្អ"
+    },
+    {
+      "id": "TCH-003",
+      "name": "លោក ជួន វិបុល",
+      "qualification": "បរិញ្ញាបត្រ IT",
+      "subject": "បច្ចេកវិទ្យាព័ត៌មាន",
+      "classAssigned": "12A, 6A",
+      "salary": 600,
+      "phone": "017 889 112",
+      "rating": "ល្អប្រសើរ"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "SUB-1",
+      "name": "ភាសាខ្មែរ",
+      "level": "គ្រប់កម្រិត",
+      "hours": 6
+    },
+    {
+      "id": "SUB-2",
+      "name": "គណិតវិទ្យា",
+      "level": "គ្រប់កម្រិត",
+      "hours": 6
+    },
+    {
+      "id": "SUB-3",
+      "name": "រូបវិទ្យា",
+      "level": "អនុ/វិទ្យាល័យ",
+      "hours": 3
+    },
+    {
+      "id": "SUB-4",
+      "name": "គីមីវិទ្យា",
+      "level": "អនុ/វិទ្យាល័យ",
+      "hours": 3
+    },
+    {
+      "id": "SUB-5",
+      "name": "ជីវវិទ្យា",
+      "level": "អនុ/វិទ្យាល័យ",
+      "hours": 3
+    },
+    {
+      "id": "SUB-6",
+      "name": "ប្រវត្តិវិទ្យា",
+      "level": "អនុ/វិទ្យាល័យ",
+      "hours": 3
+    },
+    {
+      "id": "SUB-7",
+      "name": "ភូមិវិទ្យា",
+      "level": "អនុ/វិទ្យាល័យ",
+      "hours": 3
+    },
+    {
+      "id": "SUB-8",
+      "name": "សីលធម៌-ពលរដ្ឋវិជ្ជា",
+      "level": "អនុ/វិទ្យាល័យ",
+      "hours": 3
+    },
+    {
+      "id": "SUB-9",
+      "name": "ភាសាអង់គ្លេស",
+      "level": "អនុ/វិទ្យាល័យ",
+      "hours": 3
+    },
+    {
+      "id": "SUB-10",
+      "name": "បច្ចេកវិទ្យាព័ត៌មាន",
+      "level": "អនុ/វិទ្យាល័យ",
+      "hours": 3
+    },
+    {
+      "id": "SUB-11",
+      "name": "អប់រំកាយ",
+      "level": "អនុ/វិទ្យាល័យ",
+      "hours": 3
+    }
+  ],
+  "classes": [
+    {
+      "id": "CLS-1A",
+      "name": "ថ្នាក់ទី 1A",
+      "level": "បឋម",
+      "room": "A101",
+      "capacity": 35,
+      "count": 29,
+      "teacher": "លោក សុខ ដារ៉ា"
+    },
+    {
+      "id": "CLS-1B",
+      "name": "ថ្នាក់ទី 1B",
+      "level": "បឋម",
+      "room": "A102",
+      "capacity": 35,
+      "count": 32,
+      "teacher": "លោក ជួន វិបុល"
+    },
+    {
+      "id": "CLS-1C",
+      "name": "ថ្នាក់ទី 1C",
+      "level": "បឋម",
+      "room": "A103",
+      "capacity": 35,
+      "count": 35,
+      "teacher": "កញ្ញា លី ស្រីនាង"
+    },
+    {
+      "id": "CLS-2A",
+      "name": "ថ្នាក់ទី 2A",
+      "level": "បឋម",
+      "room": "A201",
+      "capacity": 35,
+      "count": 30,
+      "teacher": "លោក ជួន វិបុល"
+    },
+    {
+      "id": "CLS-2B",
+      "name": "ថ្នាក់ទី 2B",
+      "level": "បឋម",
+      "room": "A202",
+      "capacity": 35,
+      "count": 33,
+      "teacher": "កញ្ញា លី ស្រីនាង"
+    },
+    {
+      "id": "CLS-2C",
+      "name": "ថ្នាក់ទី 2C",
+      "level": "បឋម",
+      "room": "A203",
+      "capacity": 35,
+      "count": 28,
+      "teacher": "លោក សុខ ដារ៉ា"
+    },
+    {
+      "id": "CLS-3A",
+      "name": "ថ្នាក់ទី 3A",
+      "level": "បឋម",
+      "room": "A301",
+      "capacity": 35,
+      "count": 31,
+      "teacher": "កញ្ញា លី ស្រីនាង"
+    },
+    {
+      "id": "CLS-3B",
+      "name": "ថ្នាក់ទី 3B",
+      "level": "បឋម",
+      "room": "A302",
+      "capacity": 35,
+      "count": 34,
+      "teacher": "លោក សុខ ដារ៉ា"
+    },
+    {
+      "id": "CLS-3C",
+      "name": "ថ្នាក់ទី 3C",
+      "level": "បឋម",
+      "room": "A303",
+      "capacity": 35,
+      "count": 29,
+      "teacher": "លោក ជួន វិបុល"
+    },
+    {
+      "id": "CLS-4A",
+      "name": "ថ្នាក់ទី 4A",
+      "level": "បឋម",
+      "room": "A401",
+      "capacity": 35,
+      "count": 32,
+      "teacher": "លោក សុខ ដារ៉ា"
+    },
+    {
+      "id": "CLS-4B",
+      "name": "ថ្នាក់ទី 4B",
+      "level": "បឋម",
+      "room": "A402",
+      "capacity": 35,
+      "count": 35,
+      "teacher": "លោក ជួន វិបុល"
+    },
+    {
+      "id": "CLS-4C",
+      "name": "ថ្នាក់ទី 4C",
+      "level": "បឋម",
+      "room": "A403",
+      "capacity": 35,
+      "count": 30,
+      "teacher": "កញ្ញា លី ស្រីនាង"
+    },
+    {
+      "id": "CLS-5A",
+      "name": "ថ្នាក់ទី 5A",
+      "level": "បឋម",
+      "room": "A501",
+      "capacity": 35,
+      "count": 33,
+      "teacher": "លោក ជួន វិបុល"
+    },
+    {
+      "id": "CLS-5B",
+      "name": "ថ្នាក់ទី 5B",
+      "level": "បឋម",
+      "room": "A502",
+      "capacity": 35,
+      "count": 28,
+      "teacher": "កញ្ញា លី ស្រីនាង"
+    },
+    {
+      "id": "CLS-5C",
+      "name": "ថ្នាក់ទី 5C",
+      "level": "បឋម",
+      "room": "A503",
+      "capacity": 35,
+      "count": 31,
+      "teacher": "លោក សុខ ដារ៉ា"
+    },
+    {
+      "id": "CLS-6A",
+      "name": "ថ្នាក់ទី 6A",
+      "level": "បឋម",
+      "room": "A601",
+      "capacity": 35,
+      "count": 34,
+      "teacher": "កញ្ញា លី ស្រីនាង"
+    },
+    {
+      "id": "CLS-6B",
+      "name": "ថ្នាក់ទី 6B",
+      "level": "បឋម",
+      "room": "A602",
+      "capacity": 35,
+      "count": 29,
+      "teacher": "លោក សុខ ដារ៉ា"
+    },
+    {
+      "id": "CLS-6C",
+      "name": "ថ្នាក់ទី 6C",
+      "level": "បឋម",
+      "room": "A603",
+      "capacity": 35,
+      "count": 32,
+      "teacher": "លោក ជួន វិបុល"
+    },
+    {
+      "id": "CLS-7A",
+      "name": "ថ្នាក់ទី 7A",
+      "level": "អនុវិទ្យាល័យ",
+      "room": "B701",
+      "capacity": 40,
+      "count": 35,
+      "teacher": "លោក សុខ ដារ៉ា"
+    },
+    {
+      "id": "CLS-7B",
+      "name": "ថ្នាក់ទី 7B",
+      "level": "អនុវិទ្យាល័យ",
+      "room": "B702",
+      "capacity": 40,
+      "count": 30,
+      "teacher": "លោក ជួន វិបុល"
+    },
+    {
+      "id": "CLS-7C",
+      "name": "ថ្នាក់ទី 7C",
+      "level": "អនុវិទ្យាល័យ",
+      "room": "B703",
+      "capacity": 40,
+      "count": 33,
+      "teacher": "កញ្ញា លី ស្រីនាង"
+    },
+    {
+      "id": "CLS-8A",
+      "name": "ថ្នាក់ទី 8A",
+      "level": "អនុវិទ្យាល័យ",
+      "room": "B801",
+      "capacity": 40,
+      "count": 28,
+      "teacher": "លោក ជួន វិបុល"
+    },
+    {
+      "id": "CLS-8B",
+      "name": "ថ្នាក់ទី 8B",
+      "level": "អនុវិទ្យាល័យ",
+      "room": "B802",
+      "capacity": 40,
+      "count": 31,
+      "teacher": "កញ្ញា លី ស្រីនាង"
+    },
+    {
+      "id": "CLS-8C",
+      "name": "ថ្នាក់ទី 8C",
+      "level": "អនុវិទ្យាល័យ",
+      "room": "B803",
+      "capacity": 40,
+      "count": 34,
+      "teacher": "លោក សុខ ដារ៉ា"
+    },
+    {
+      "id": "CLS-9A",
+      "name": "ថ្នាក់ទី 9A",
+      "level": "អនុវិទ្យាល័យ",
+      "room": "B901",
+      "capacity": 40,
+      "count": 29,
+      "teacher": "កញ្ញា លី ស្រីនាង"
+    },
+    {
+      "id": "CLS-9B",
+      "name": "ថ្នាក់ទី 9B",
+      "level": "អនុវិទ្យាល័យ",
+      "room": "B902",
+      "capacity": 40,
+      "count": 32,
+      "teacher": "លោក សុខ ដារ៉ា"
+    },
+    {
+      "id": "CLS-9C",
+      "name": "ថ្នាក់ទី 9C",
+      "level": "អនុវិទ្យាល័យ",
+      "room": "B903",
+      "capacity": 40,
+      "count": 35,
+      "teacher": "លោក ជួន វិបុល"
+    },
+    {
+      "id": "CLS-10A",
+      "name": "ថ្នាក់ទី 10A",
+      "level": "វិទ្យាល័យ",
+      "room": "C1001",
+      "capacity": 40,
+      "count": 30,
+      "teacher": "លោក សុខ ដារ៉ា"
+    },
+    {
+      "id": "CLS-10B",
+      "name": "ថ្នាក់ទី 10B",
+      "level": "វិទ្យាល័យ",
+      "room": "C1002",
+      "capacity": 40,
+      "count": 33,
+      "teacher": "លោក ជួន វិបុល"
+    },
+    {
+      "id": "CLS-10C",
+      "name": "ថ្នាក់ទី 10C",
+      "level": "វិទ្យាល័យ",
+      "room": "C1003",
+      "capacity": 40,
+      "count": 28,
+      "teacher": "កញ្ញា លី ស្រីនាង"
+    },
+    {
+      "id": "CLS-11A",
+      "name": "ថ្នាក់ទី 11A",
+      "level": "វិទ្យាល័យ",
+      "room": "C1101",
+      "capacity": 40,
+      "count": 31,
+      "teacher": "លោក ជួន វិបុល"
+    },
+    {
+      "id": "CLS-11B",
+      "name": "ថ្នាក់ទី 11B",
+      "level": "វិទ្យាល័យ",
+      "room": "C1102",
+      "capacity": 40,
+      "count": 34,
+      "teacher": "កញ្ញា លី ស្រីនាង"
+    },
+    {
+      "id": "CLS-11C",
+      "name": "ថ្នាក់ទី 11C",
+      "level": "វិទ្យាល័យ",
+      "room": "C1103",
+      "capacity": 40,
+      "count": 29,
+      "teacher": "លោក សុខ ដារ៉ា"
+    },
+    {
+      "id": "CLS-12A",
+      "name": "ថ្នាក់ទី 12A",
+      "level": "វិទ្យាល័យ",
+      "room": "C1201",
+      "capacity": 40,
+      "count": 32,
+      "teacher": "កញ្ញា លី ស្រីនាង"
+    },
+    {
+      "id": "CLS-12B",
+      "name": "ថ្នាក់ទី 12B",
+      "level": "វិទ្យាល័យ",
+      "room": "C1202",
+      "capacity": 40,
+      "count": 35,
+      "teacher": "លោក សុខ ដារ៉ា"
+    },
+    {
+      "id": "CLS-12C",
+      "name": "ថ្នាក់ទី 12C",
+      "level": "វិទ្យាល័យ",
+      "room": "C1203",
+      "capacity": 40,
+      "count": 30,
+      "teacher": "លោក ជួន វិបុល"
+    }
+  ],
+  "homework": [
+    {
+      "id": "HW-1",
+      "title": "លំហាត់សមីការឌីផេរ៉ង់ស្យែល",
+      "subject": "គណិតវិទ្យា",
+      "grade": "12A",
+      "due": "2026-12-30",
+      "status": "កំពុងដំណើរការ",
+      "link": "PDF មេរៀនទី៤"
+    },
+    {
+      "id": "HW-2",
+      "title": "អត្ថបទតែងសេចក្តីខ្មែរ",
+      "subject": "ភាសាខ្មែរ",
+      "grade": "9A",
+      "due": "2026-12-28",
+      "status": "បានបញ្ចប់",
+      "link": "Video ពន្យល់"
+    }
+  ],
+  "scores": [
+    {
+      "id": "SC-1",
+      "student": "សុខ ចាន់ដារ៉ា",
+      "grade": "12A",
+      "khmer": 88,
+      "math": 95,
+      "physics": 91,
+      "english": 86
+    },
+    {
+      "id": "SC-2",
+      "student": "គឹម ស្រីពេជ្រ",
+      "grade": "11B",
+      "khmer": 82,
+      "math": 78,
+      "physics": 75,
+      "english": 90
+    },
+    {
+      "id": "SC-3",
+      "student": "ចាន់ វិចិត្រ",
+      "grade": "9A",
+      "khmer": 74,
+      "math": 68,
+      "physics": 70,
+      "english": 72
+    },
+    {
+      "id": "SC-4",
+      "student": "លី វិសាល",
+      "grade": "12A",
+      "khmer": 45,
+      "math": 42,
+      "physics": 48,
+      "english": 50
+    }
+  ],
+  "finance": [
+    {
+      "id": "INV-101",
+      "student": "សុខ ចាន់ដារ៉ា",
+      "type": "ថ្លៃសិក្សា",
+      "amount": 350,
+      "discount": 0,
+      "status": "បានបង់",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "INV-102",
+      "student": "គឹម ស្រីពេជ្រ",
+      "type": "ថ្លៃសិក្សា",
+      "amount": 320,
+      "discount": 20,
+      "status": "បានបង់",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "INV-103",
+      "student": "ចាន់ វិចិត្រ",
+      "type": "ថ្លៃចុះឈ្មោះ",
+      "amount": 150,
+      "discount": 0,
+      "status": "មិនទាន់បង់",
+      "date": "2026-12-22"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "EXP-1",
+      "item": "ប្រាក់ខែគ្រូ និងបុគ្គលិក",
+      "amount": 1850,
+      "date": "2026-12-25"
+    },
+    {
+      "id": "EXP-2",
+      "item": "ថ្លៃទឹក-ភ្លើង និងអ៊ីនធឺណិត",
+      "amount": 280,
+      "date": "2026-12-22"
+    }
+  ],
+  "hr": [
+    {
+      "id": "EMP-01",
+      "name": "លោក ហេង វិសាល",
+      "role": "នាយកសាលា",
+      "dept": "រដ្ឋបាល",
+      "salary": 1200,
+      "leave": "សកម្ម"
+    },
+    {
+      "id": "EMP-02",
+      "name": "លោកស្រី ចាន់ ម៉ាលី",
+      "role": "គណនេយ្យករ",
+      "dept": "ហិរញ្ញវត្ថុ",
+      "salary": 700,
+      "leave": "សកម្ម"
+    },
+    {
+      "id": "EMP-03",
+      "name": "លោក កែវ សុភាព",
+      "role": "បណ្ណារក្ស",
+      "dept": "បណ្ណាល័យ",
+      "salary": 450,
+      "leave": "សុំច្បាប់ ១ ថ្ងៃ"
+    }
+  ],
+  "books": [
+    {
+      "id": "BK-01",
+      "title": "គណិតវិទ្យាថ្នាក់ទី ១២",
+      "category": "វិទ្យាសាស្ត្រ",
+      "isbn": "978-999-01",
+      "status": "ទំនេរ",
+      "borrower": "-"
+    },
+    {
+      "id": "BK-02",
+      "title": "អក្សរសាស្ត្រខ្មែរទំនើប",
+      "category": "ភាសាខ្មែរ",
+      "isbn": "978-999-02",
+      "status": "បានខ្ចី",
+      "borrower": "សុខ ចាន់ដារ៉ា"
+    },
+    {
+      "id": "BK-03",
+      "title": "មូលដ្ឋានគ្រឹះ IT & 3D",
+      "category": "បច្ចេកវិទ្យា",
+      "isbn": "978-999-03",
+      "status": "ទំនេរ",
+      "borrower": "-"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "N-1",
+      "title": "កាលវិភាគប្រឡងឆមាសទី ១",
+      "type": "ការប្រឡង",
+      "date": "2026-12-25",
+      "read": false
+    },
+    {
+      "id": "N-2",
+      "title": "សូមអាណាព្យាបាលពិនិត្យវត្តមានកូន",
+      "type": "អវត្តមាន",
+      "date": "2026-12-24",
+      "read": false
+    },
+    {
+      "id": "N-3",
+      "title": "ការជូនដំណឹងអំពីការបង់ថ្លៃសិក្សា",
+      "type": "ហិរញ្ញវត្ថុ",
+      "date": "2026-12-22",
+      "read": true
+    }
+  ],
+  "health": [
+    {
+      "id": "H-1",
+      "student": "សុខ ចាន់ដារ៉ា",
+      "allergy": "គ្មាន",
+      "emergency": "012 889 111 (ឪពុក)",
+      "note": "សុខភាពល្អ"
+    },
+    {
+      "id": "H-2",
+      "student": "គឹម ស្រីពេជ្រ",
+      "allergy": "អាឡែស៊ីធូលី",
+      "emergency": "098 221 445 (ម្តាយ)",
+      "note": "ត្រូវការពាក់ម៉ាស"
+    }
+  ],
+  "events": [
+    {
+      "id": "EV-1",
+      "title": "ការប្រកួតកីឡាបាល់ទាត់ប្រចាំឆ្នាំ",
+      "type": "កីឡា",
+      "date": "2027-01-10",
+      "place": "ទីលានសាលា"
+    },
+    {
+      "id": "EV-2",
+      "title": "កិច្ចប្រជុំអាណាព្យាបាលសិស្ស",
+      "type": "កិច្ចប្រជុំ",
+      "date": "2027-01-18",
+      "place": "សាលប្រជុំធំ"
+    }
+  ],
+  "auditLogs": [
+    {
+      "time": "2026-12-25 21:40",
+      "action": "ចាប់ផ្តើមប្រព័ន្ធ 3D Modern Blue School v2.0"
+    },
+    {
+      "time": "2026-12-25 21:42",
+      "action": "បានផ្ទុកទិន្នន័យសិស្ស និងគ្រូបង្រៀនដោយជោគជ័យ"
+    }
+  ],
+  "meta": {
+    "version": "2026.12.26-1",
+    "source": "3d_modern_blue_school_complete_20_module_sms",
+    "schemaVersion": 1
+  }
+}
