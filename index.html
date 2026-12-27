@@ -36,7 +36,6 @@
     };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     body {
       font-family: 'Noto Sans Khmer', 'Inter', sans-serif;
@@ -46,11 +45,11 @@
       margin: 0;
     }
     .ds-card {
-      background: rgba(17, 33, 45, 0.85);
+      background: rgba(17, 33, 45, 0.88);
       border: 1px solid #253745;
       border-radius: 18px;
       padding: 18px;
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(14px);
     }
     .ds-btn {
       min-height: 40px;
@@ -72,7 +71,7 @@
       border-radius: 11px;
       padding: 0 12px;
       font-size: 14px;
-      background: rgba(6, 20, 27, 0.65);
+      background: rgba(6, 20, 27, 0.7);
       border: 1px solid #253745;
       color: #CCD0CF;
     }
@@ -112,7 +111,7 @@
           <h2 id="page-title" class="text-lg font-bold text-white">ទិដ្ឋភាពទូទៅ (Dashboard)</h2>
           <p id="page-subtitle" class="text-xs text-ds-neutral">កំពុងភ្ជាប់ទិន្នន័យ...</p>
         </div>
-        <button onclick="saveDB('Sync ទិន្នន័យដោយដៃទៅ Database')" class="ds-btn ds-btn-primary">
+        <button type="button" onclick="saveDB('Sync ទិន្នន័យដោយដៃទៅ Database')" class="ds-btn ds-btn-primary">
           <i data-lucide="refresh-cw" class="w-4 h-4"></i>រក្សាទុកទៅ Database
         </button>
       </header>
@@ -142,11 +141,11 @@
       ],
       events: [],
       auditLogs: [
-        { time: '2026-12-27 08:30', action: 'ចាប់ផ្ដើមប្រព័ន្ធជាមួយ Supabase PostgreSQL' }
+        { time: '2026-12-27 08:55', action: 'ចាប់ផ្ដើមប្រព័ន្ធជាមួយ Supabase PostgreSQL' }
       ]
     };
 
-    let DB = null;
+    let DB = structuredClone ? structuredClone(DEFAULT_SEED) : JSON.parse(JSON.stringify(DEFAULT_SEED));
     let currentPage = 'dashboard';
 
     const PAGES = [
@@ -157,39 +156,213 @@
     ];
 
     function refreshIcons() {
-      if (window.lucide) lucide.createIcons();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
     }
 
-    function showToast(msg, type = 'info') {
+    function showToast(msg, type) {
+      const level = type || 'info';
       const colors = { success: '#22C55E', warning: '#F59E0B', error: '#EF4444', info: '#168BEE' };
       const c = document.getElementById('toast-container');
+      if (!c) return;
       const el = document.createElement('div');
       el.className = 'ds-card pointer-events-auto text-xs font-medium flex items-center gap-2';
-      el.style.cssText = `padding: 10px 14px; border-color: ${colors[type] || colors.info};`;
-      el.innerHTML = `<span class="w-2 h-2 rounded-full" style="background:${colors[type] || colors.info}"></span><span>${msg}</span>`;
+      el.style.cssText = 'padding: 10px 14px; border-color: ' + (colors[level] || colors.info) + ';';
+      el.innerHTML = '<span class="w-2 h-2 rounded-full" style="background:' + (colors[level] || colors.info) + '"></span><span>' + msg + '</span>';
       c.appendChild(el);
-      setTimeout(() => el.remove(), 2600);
+      setTimeout(function () { el.remove(); }, 2600);
+    }
+
+    function saveDB(logText) {
+      if (!DB) DB = JSON.parse(JSON.stringify(DEFAULT_SEED));
+      if (!Array.isArray(DB.auditLogs)) DB.auditLogs = [];
+      if (logText) {
+        DB.auditLogs.unshift({
+          time: new Date().toISOString().slice(0, 16).replace('T', ' '),
+          action: logText
+        });
+        if (DB.auditLogs.length > 25) DB.auditLogs.pop();
+      }
+
+      const serialized = JSON.stringify(DB);
+      try { localStorage.setItem(STORAGE_KEY, serialized); } catch (_) {}
+
+      const statusEl = document.getElementById('db-sync-status');
+      if (statusEl) statusEl.textContent = 'Saving...';
+
+      return fetch('/api/db', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ payload: serialized })
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (data) {
+            if (!r.ok) throw new Error(data.error || 'Sync failed');
+            if (statusEl) statusEl.textContent = 'PostgreSQL ✓';
+            showToast('បានរក្សាទុកទិន្នន័យទៅ Supabase Database រួចរាល់!', 'success');
+          });
+        })
+        .catch(function (err) {
+          console.warn('Sync /api/db failed:', err);
+          if (statusEl) statusEl.textContent = 'Local Only';
+          showToast('បានរក្សាទុកក្នុង Browser (ពិនិត្យ /api/db លើ Render)', 'warning');
+        });
     }
 
     async function loadDB() {
-      let seed = DEFAULT_SEED;
+      let seed = JSON.parse(JSON.stringify(DEFAULT_SEED));
       try {
         const res = await fetch('data/db.json', { cache: 'no-cache' });
-        if (res.ok) seed = await res.json();
+        if (res.ok) {
+          const jsonSeed = await res.json();
+          if (jsonSeed && typeof jsonSeed === 'object') seed = jsonSeed;
+        }
       } catch (_) {}
 
-      const seedVersion = seed.meta?.version || 'unknown';
-      const savedVersion = localStorage.getItem(SEED_VERSION_KEY);
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const seedVersion = (seed.meta && seed.meta.version) || 'unknown';
+      let savedVersion = null;
+      let saved = null;
+      try {
+        savedVersion = localStorage.getItem(SEED_VERSION_KEY);
+        saved = localStorage.getItem(STORAGE_KEY);
+      } catch (_) {}
 
       if (saved && savedVersion === seedVersion) {
-        DB = JSON.parse(saved);
+        try { DB = JSON.parse(saved); } catch (_) { DB = seed; }
       } else {
         DB = seed;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
-        localStorage.setItem(SEED_VERSION_KEY, seedVersion);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+          localStorage.setItem(SEED_VERSION_KEY, seedVersion);
+        } catch (_) {}
       }
 
       const statusEl = document.getElementById('db-sync-status');
       try {
-        const dbRes = await fetch('/api/db', { cache: 'no-
+        const dbRes = await fetch('/api/db', { cache: 'no-cache' });
+        if (dbRes.ok) {
+          const dbJson = await dbRes.json();
+          if (dbJson && dbJson.payload) {
+            DB = JSON.parse(dbJson.payload);
+            try { localStorage.setItem(STORAGE_KEY, dbJson.payload); } catch (_) {}
+            if (statusEl) statusEl.textContent = 'PostgreSQL ✓';
+          } else if (statusEl) {
+            statusEl.textContent = 'Seed Ready';
+          }
+        }
+      } catch (_) {
+        if (statusEl) statusEl.textContent = 'Local ✓';
+      }
+    }
+
+    function renderSidebar() {
+      const nameEl = document.getElementById('sidebar-school-name');
+      if (nameEl) nameEl.textContent = (DB.school && DB.school.name) || 'សាលារៀនទំនើប 3D';
+      const nav = document.getElementById('sidebar-nav');
+      if (!nav) return;
+      nav.innerHTML = PAGES.map(function (p) {
+        const active = currentPage === p.id;
+        return '<button type="button" onclick="navigate(\'' + p.id + '\')" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-left transition ' +
+          (active ? 'bg-ds-primary text-white' : 'text-ds-neutral hover:bg-ds-surface/60 hover:text-white') +
+          '"><i data-lucide="' + p.icon + '" class="w-4 h-4 shrink-0"></i><span class="truncate">' + p.label + '</span></button>';
+      }).join('');
+      refreshIcons();
+    }
+
+    function navigate(pageId) {
+      currentPage = pageId;
+      renderSidebar();
+      renderPage(pageId);
+    }
+
+    function addQuickStudent(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = String(fd.get('name') || '').trim();
+      const grade = String(fd.get('grade') || '12A').trim();
+      if (!name) return;
+
+      if (!Array.isArray(DB.students)) DB.students = [];
+      DB.students.unshift({
+        id: 'STU-' + Date.now().toString().slice(-4),
+        name: name,
+        gender: fd.get('gender') || 'ប្រុស',
+        grade: grade,
+        status: 'កំពុងសិក្សា',
+        attendance: 'វត្តមាន'
+      });
+      e.target.reset();
+      saveDB('បន្ថែមសិស្សថ្មី: ' + name + ' (' + grade + ')');
+      renderPage(currentPage);
+    }
+
+    function renderPage(pageId) {
+      const pageMeta = PAGES.find(function (p) { return p.id === pageId; }) || PAGES[0];
+      const titleEl = document.getElementById('page-title');
+      const subEl = document.getElementById('page-subtitle');
+      if (titleEl) titleEl.textContent = pageMeta.label;
+      if (subEl) {
+        subEl.textContent = ((DB.school && DB.school.name) || '') + ' • ឆ្នាំសិក្សា ' + ((DB.school && DB.school.academicYear) || '2026-2027');
+      }
+
+      const mc = document.getElementById('main-content');
+      if (!mc) return;
+
+      const students = Array.isArray(DB.students) ? DB.students : [];
+      const teachers = Array.isArray(DB.teachers) ? DB.teachers : [];
+      const events = Array.isArray(DB.events) ? DB.events : [];
+      const logs = Array.isArray(DB.auditLogs) ? DB.auditLogs : [];
+
+      if (pageId === 'students') {
+        mc.innerHTML =
+          '<form onsubmit="addQuickStudent(event)" class="ds-card grid grid-cols-1 sm:grid-cols-4 gap-2.5">' +
+            '<input name="name" required placeholder="ឈ្មោះសិស្សថ្មី" class="ds-input sm:col-span-2" />' +
+            '<input name="grade" value="12A" placeholder="ថ្នាក់ (ឧ. 12A)" class="ds-input font-display" />' +
+            '<button type="submit" class="ds-btn ds-btn-primary"><i data-lucide="user-plus" class="w-4 h-4"></i>បន្ថែម & Save</button>' +
+          '</form>' +
+          '<div class="ds-card space-y-2">' +
+            '<h3 class="font-bold text-sm text-white">បញ្ជីសិស្ស (' + students.length + ' នាក់)</h3>' +
+            students.map(function (s) {
+              return '<div class="p-3 rounded-xl bg-ds-dark/50 border border-ds-surface flex items-center justify-between text-xs">' +
+                '<div><b class="text-white">' + s.name + '</b> <span class="text-ds-neutral font-display">(' + s.id + ')</span></div>' +
+                '<span class="px-2.5 py-1 rounded-full bg-ds-primary/15 text-ds-primary font-display font-bold">' + s.grade + '</span>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+      } else {
+        mc.innerHTML =
+          '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
+            '<div class="ds-card"><p class="text-xs text-ds-neutral">សិស្សសរុប</p><h3 class="text-2xl font-bold font-display text-white mt-1">' + students.length + '</h3></div>' +
+            '<div class="ds-card"><p class="text-xs text-ds-neutral">គ្រូបង្រៀន</p><h3 class="text-2xl font-bold font-display text-white mt-1">' + teachers.length + '</h3></div>' +
+            '<div class="ds-card"><p class="text-xs text-ds-neutral">សកម្មភាព</p><h3 class="text-2xl font-bold font-display text-white mt-1">' + events.length + '</h3></div>' +
+          '</div>' +
+          '<div class="ds-card space-y-2">' +
+            '<h3 class="font-bold text-sm text-white">កំណត់ហេតុរក្សាទុក (Audit Logs)</h3>' +
+            logs.slice(0, 8).map(function (l) {
+              return '<div class="p-2.5 rounded-xl bg-ds-dark/50 border border-ds-surface/70 flex items-center justify-between text-xs">' +
+                '<span>' + l.action + '</span>' +
+                '<span class="text-ds-neutral font-display">' + l.time + '</span>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+      }
+      refreshIcons();
+    }
+
+    renderSidebar();
+    renderPage(currentPage);
+
+    loadDB()
+      .then(function () {
+        renderSidebar();
+        renderPage(currentPage);
+      })
+      .catch(function (err) {
+        console.error(err);
+        const mc = document.getElementById('main-content');
+        if (mc) mc.innerHTML = '<div class="ds-card text-xs text-red-400">' + err.message + '</div>';
+      });
+  </script>
+</body>
+</html>
